@@ -2,6 +2,7 @@ import secrets
 from datetime import datetime, timezone
 
 from app.domain.entities.user import User
+from app.domain.password_policy import PASSWORD_HISTORY_SIZE
 from app.domain.security_query import utc_date
 from app.infrastructure.security.password import hash_password, verify_password
 
@@ -112,3 +113,7 @@ class InMemoryUserRepository:
 
     def record_password_hash(self, user_id: str, password_hash: str, reason: str) -> None:
         self.create_security_record("password_history", {"user_id": user_id, "password_hash": password_hash, "reason": reason})
+        history = self._security_data.get("password_history", [])
+        own = [item for item in history if item.get("user_id") == user_id]
+        discarded = {id(item) for item in own[PASSWORD_HISTORY_SIZE:]}
+        self._security_data["password_history"] = [item for item in history if id(item) not in discarded]

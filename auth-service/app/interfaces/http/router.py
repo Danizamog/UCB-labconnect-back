@@ -11,6 +11,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app.application.container import (
     login_user_use_case,
     login_with_google_use_case,
+    register_account_use_case,
     session_cache,
     user_repository,
     validate_token_use_case,
@@ -26,6 +27,7 @@ from app.interfaces.http.schemas.auth import (
     ChangePasswordRequest,
     LoginRequest,
     LoginCaptchaConfigResponse,
+    RegisterRequest,
     TokenResponse,
 )
 from app.interfaces.http.schemas.user import (
@@ -45,6 +47,7 @@ from app.infrastructure.security.password import hash_password, verify_password
 from app.infrastructure.security.recaptcha import RecaptchaRejected, RecaptchaUnavailable, is_recaptcha_configured, verify_recaptcha
 from app.infrastructure.security.token_provider import create_access_token, decode_token
 from app.infrastructure.security.account_locks import account_login_lock
+from app.infrastructure.logging_config import log_security_event
 
 logger = logging.getLogger(__name__)
 
@@ -73,16 +76,18 @@ security_router = APIRouter(prefix="/v1/security", tags=["security"])
 
 
 def _audit(action: str, *, actor_email: str = "", actor_id: str = "", result: str = "success", target_type: str = "", target_id: str = "", reason: str = "") -> None:
+    fields = {
+        "action": action,
+        "actor_email": actor_email,
+        "actor_id": actor_id,
+        "result": result,
+        "target_type": target_type,
+        "target_id": target_id,
+        "reason": reason,
+    }
+    log_security_event(action, fields)
     try:
-        user_repository.create_security_record("security_audit_event", {
-            "action": action,
-            "actor_email": actor_email,
-            "actor_id": actor_id,
-            "result": result,
-            "target_type": target_type,
-            "target_id": target_id,
-            "reason": reason,
-        })
+        user_repository.create_security_record("security_audit_event", fields)
     except Exception as exc:
         logger.warning("No se pudo registrar auditoria %s: %s", action, exc)
 
@@ -352,6 +357,34 @@ def _ensure_profile_update_permissions(
         status_code=status.HTTP_403_FORBIDDEN,
         detail="No se detectaron cambios permitidos para este rol",
     )
+
+
+@auth_router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
+def register(payload: RegisterRequest) -> TokenResponse:
+    if payload.password != payload.password_confirm:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="La confirmacion no coincide")
+    try:
+        email = register_account_use_case.execute(
+            user_type=payload.user_type,
+            first_name=payload.first_name,
+            last_name=payload.last_name,
+            second_last_name=payload.second_last_name,
+            email=payload.email,
+            password=payload.password,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        logger.warning("Registro no completado: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="No se pudo completar el registro. Intenta mas tarde.",
+        ) from exc
+
+    token = login_user_use_case.execute(email, payload.password)
+    _audit("auth.account.registered", actor_email=email, target_type="user")
+    _record_session(token)
+    return TokenResponse(access_token=token, expires_in=settings.token_expire_minutes * 60)
 
 
 @auth_router.post("/login", response_model=TokenResponse)

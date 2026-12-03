@@ -7,6 +7,7 @@ import httpx
 from jose import jwt as jose_jwt
 
 from app.domain.entities.user import User
+from app.domain.password_policy import PASSWORD_HISTORY_SIZE
 from app.infrastructure.cache import TTLCache
 
 logger = logging.getLogger(__name__)
@@ -659,6 +660,10 @@ class PocketBaseUserRepository:
     def record_password_hash(self, user_id: str, password_hash: str, reason: str) -> None:
         endpoint = f"{self._base_url}/api/collections/password_history/records"
         self._request("POST", endpoint, payload={"user_id": user_id, "password_hash": password_hash, "reason": reason})
+        escaped = self._escape_filter_value(user_id)
+        payload = self._request("GET", endpoint, params={"page": 1, "perPage": 200, "sort": "-created", "filter": f'user_id="{escaped}"'})
+        for item in payload.get("items", [])[PASSWORD_HISTORY_SIZE:]:
+            self._request("DELETE", f"{endpoint}/{item['id']}")
 
     def check_ready(self) -> None:
         """Readiness probe: confirma conectividad y auth de admin contra PocketBase.

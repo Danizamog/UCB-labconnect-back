@@ -8,9 +8,11 @@ import anyio.to_thread
 from app.api.v1.router import api_router
 from app.api.v1.endpoints.penalties import _penalty_http_client
 from app.core.dependencies import auth_validation_client
+from app.infrastructure.logging_config import configure_logging
 from app.reminders.scheduler import reservation_reminder_scheduler
 
 
+configure_logging("reservation-service")
 logger = logging.getLogger(__name__)
 
 

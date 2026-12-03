@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de seguridad · LabConnect</title>
+<style>
+:root { --blue:#0f4c81; --blue-d:#0a3559; --gold:#f2c94c; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f4f7fb; }
+* { box-sizing:border-box }
+body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55 }
+.hero { background:linear-gradient(135deg,var(--blue),var(--blue-d)); color:#fff; padding:42px 48px 36px; border-bottom:6px solid var(--gold) }
+.hero h1 { margin:6px 0 10px; font-size:2rem; font-weight:800 }
+.eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; opacity:.85; font-weight:700 }
+.meta { margin:0; opacity:.9 }
+main, body > div { max-width:1100px; margin:0 auto }
+.card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px 30px; margin:22px auto; box-shadow:0 6px 18px rgba(15,76,129,.06) }
+h2 { margin:0 0 14px; color:var(--blue); font-size:1.35rem; padding-bottom:10px; border-bottom:2px solid #e8f1fa }
+h3 { color:var(--blue-d); font-size:1.05rem; margin:22px 0 8px }
+p, li { font-size:.96rem }
+.table-wrap { overflow-x:auto; margin:12px 0 18px; border:1px solid var(--line); border-radius:12px }
+table { width:100%; border-collapse:collapse; font-size:.88rem; background:#fff }
+thead th { background:var(--blue); color:#fff; text-align:left; padding:10px 12px; font-weight:700; white-space:nowrap }
+tbody td { padding:9px 12px; border-top:1px solid var(--line); vertical-align:top }
+tbody tr:nth-child(even) td { background:#f8fbfe }
+code { background:#eef4fb; padding:2px 6px; border-radius:6px; font-size:.85em; color:var(--blue-d) }
+pre { background:#0b1f33; color:#e6f0fa; padding:16px 18px; border-radius:12px; overflow-x:auto; font-size:.82rem }
+pre code { background:none; color:inherit; padding:0 }
+blockquote { margin:12px 0; padding:10px 16px; border-left:4px solid var(--gold); background:#fffbeb; border-radius:0 10px 10px 0 }
+.tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap }
+.tag.ok { background:#dcfce7; color:#166534 }
+.tag.warn { background:#fef3c7; color:#92400e }
+.tag.high { background:#fee2e2; color:#991b1b }
+.tag.crit { background:#fca5a5; color:#7f1d1d }
+.tag.mod { background:#fed7aa; color:#7c2d12 }
+.tag.low { background:#d1fae5; color:#065f46 }
+.tag.bad { background:#fee2e2; color:#991b1b }
+footer { text-align:center; color:var(--muted); font-size:.82rem; padding:24px }
+@media print { body { background:#fff } .card { box-shadow:none; break-inside:avoid } .hero { -webkit-print-color-adjust:exact; print-color-adjust:exact } }
+</style></head>
+<body>
+<main>
+<header class="hero"><div class="eyebrow">Seguridad de la información · UCB San Pablo La Paz</div><h1>Informe detallado de seguridad — LabConnect</h1><p class="meta">LabConnect · Informe técnico y evidencias · 03/12/2026</p></header>
+<p>Fecha de elaboración: 03/12/2026
+Alcance: puntos 12, 13 y 14 del trabajo de seguridad, matrices de riesgos e incidentes, registro de usuarios y cuenta de auditoría OSI.</p>
+
+<section class="card"><h2>1. Resumen ejecutivo</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Punto</th>
+<th>Estado</th>
+<th>Evidencia principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12. Escaneo de vulnerabilidades con OWASP ZAP</td>
+<td>Realizado (modo API sobre el gateway)</td>
+<td><code>reports/zap/api-before/</code>, <code>reports/zap/api-after/</code></td>
+</tr>
+<tr>
+<td>13. Corrección de vulnerabilidades y re-escaneo</td>
+<td>Parcial: 3 de 3 hallazgos de ZAP resueltos; 3 pendientes de severidad alta y media</td>
+<td><code>reports/security/13_14_correcciones_y_logs.md</code>, pestaña "Correcciones ZAP"</td>
+</tr>
+<tr>
+<td>14. Logs de aplicación y de seguridad</td>
+<td>Implementado: 13 tipos de evento de seguridad, 2 de aplicación</td>
+<td>Sección 5 de este informe, pestaña "Seguridad"</td>
+</tr>
+<tr>
+<td>Matriz de riesgos y registro de incidentes</td>
+<td>Implementado en Excel y en la app</td>
+<td><code>reports/security/*.xlsx</code>, pestaña "Matriz y registro"</td>
+</tr>
+<tr>
+<td>Registro de usuarios con reglas de correo</td>
+<td>Implementado y probado por API y pruebas automatizadas</td>
+<td>Sección 6</td>
+</tr>
+<tr>
+<td>Auditoría OSI</td>
+<td>Cuenta creada en PocketBase; falta verificar el login en el navegador</td>
+<td>Sección 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pruebas automatizadas al cierre:
+- auth-service: <strong>124 pasan, 0 fallan</strong>.
+- reservation-service: <strong>105 pasan, 18 fallan</strong>. Esas 18 fallas ya existían antes de los cambios de esta sesión y no son de seguridad: el esquema <code>LabScheduleResponse</code> exige campos que los datos de prueba no traen.
+- Frontend: lint y build de producción pasan. <strong>No se probó en navegador</strong> porque la herramienta de navegador no estuvo disponible.</p>
+</section>
+<section class="card"><h2>2. Punto 12 — Escaneo con OWASP ZAP</h2>
+<h3>2.1 Qué se escaneó</h3>
+<ul>
+<li><strong>Herramienta:</strong> OWASP ZAP, imagen oficial <code>ghcr.io/zaproxy/zaproxy:stable</code>, ejecutada en Docker.</li>
+<li><strong>Objetivo:</strong> gateway local <code>http://localhost:8000</code> (contenedor <code>api-gateway</code>).</li>
+<li><strong>Modo:</strong> escaneo de API (<code>zap-api-scan.py</code>) con la especificación OpenAPI del gateway, <code>http://localhost:8000/openapi.json</code>.</li>
+<li><strong>Rutas evaluadas:</strong> 33 rutas publicadas por el gateway.</li>
+<li><strong>Script:</strong> <code>scripts/run_zap_scan.sh</code> con <code>SCAN_MODE=api</code>. Usa <code>scripts/summarize_zap_report.py</code> para generar el resumen por severidad.</li>
+</ul>
+<h3>2.2 Por qué no se usó solo el baseline</h3>
+<p>Se corrió primero el escaneo baseline. Solo encontró <strong>2 endpoints</strong> y el 100 % de las respuestas fueron 4xx. Ese reporte no sirve como evidencia de seguridad, porque casi no recorrió la aplicación. Por eso se hizo el escaneo de API, que sí recorre las rutas declaradas.</p>
+<h3>2.3 Resultados</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Severidad ZAP</th>
+<th style="text-align: right;">Antes</th>
+<th style="text-align: right;">Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Respuestas 500 del servidor en <code>/api/v1/roles</code></td>
+<td>Baja</td>
+<td style="text-align: right;">25 instancias</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Cabecera <code>X-Content-Type-Options</code> ausente</td>
+<td>Baja</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Cabecera <code>Cross-Origin-Resource-Policy</code> ausente</td>
+<td>Baja</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Alertas altas</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Alertas medias</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alertas informativas sin cambio: "Storable and Cacheable Content" (5 instancias) y "Non-Storable Content" (5). Son observaciones de caché, no vulnerabilidades. El conteo de respuestas 4xx subió de 393 a 418 porque el escáner envía entradas inválidas a propósito; ese aumento es esperado.</p>
+<h3>2.4 Qué no cubre este escaneo</h3>
+<ul>
+<li>No hay escaneo autenticado: ZAP no entró con una cuenta válida.</li>
+<li>Solo se escaneó el gateway. Los servicios internos (<code>auth-service</code>, <code>role-service</code>) no están publicados en el host y no se escanearon directamente.</li>
+<li>No se hizo escaneo activo contra PocketBase remoto ni contra entornos de otras personas.</li>
+</ul>
+</section>
+<section class="card"><h2>3. Punto 13 — Correcciones y validación</h2>
+<h3>3.1 Hallazgos de ZAP corregidos</h3>
+<p><strong>Hallazgo 1 — Errores 500 en <code>/api/v1/roles</code>.</strong>
+- Causa: las credenciales de superusuario de PocketBase en <code>.env</code> eran inválidas. El servicio de roles fallaba al autenticarse y devolvía 500.
+- Corrección: se restauraron credenciales válidas en <code>.env</code> y se recrearon los servicios con <code>docker-compose up -d</code>.
+- Validación: el endpoint responde 401 sin token, en lugar de 500. En el re-escaneo no quedó ningún 500.</p>
+<p><strong>Hallazgo 2 — Cabecera <code>X-Content-Type-Options</code> ausente.</strong>
+- Corrección: middleware en <code>api-gateway/app/main.py</code> que agrega <code>X-Content-Type-Options: nosniff</code> a todas las respuestas.
+- Validación: la cabecera aparece en <code>/health</code> y en las respuestas reenviadas a <code>/api/v1/roles</code>.</p>
+<p><strong>Hallazgo 3 — Cabecera <code>Cross-Origin-Resource-Policy</code> ausente.</strong>
+- Corrección: el mismo middleware agrega <code>Cross-Origin-Resource-Policy: cross-origin</code>.
+- Decisión: se usó <code>cross-origin</code> y no <code>same-origin</code>, porque el frontend consume la API desde otro origen y <code>same-origin</code> podría bloquear recursos cargados entre orígenes.</p>
+<h3>3.2 Hallazgos pendientes de severidad alta y media</h3>
+<p>Estos no se corrigieron todavía. Son hallazgos de revisión manual del código, no de ZAP.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Hallazgo</th>
+<th>Severidad</th>
+<th>Control actual</th>
+<th>Qué falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Credenciales de superusuario de PocketBase y <code>SECRET_KEY</code> compartidos en el chat</td>
+<td>Alta</td>
+<td>Están solo en <code>.env</code>, que Git ignora</td>
+<td>Rotar la contraseña del superusuario y el <code>SECRET_KEY</code>. Al cambiar el <code>SECRET_KEY</code> se cierran todas las sesiones activas</td>
+</tr>
+<tr>
+<td>5</td>
+<td>El registro revela si un correo ya tiene cuenta</td>
+<td>Media</td>
+<td>Ninguno</td>
+<td>Límite de intentos por IP y mensaje genérico</td>
+</tr>
+<tr>
+<td>6</td>
+<td>El registro no verifica que el correo sea del solicitante</td>
+<td>Media</td>
+<td>Dominio institucional para estudiantes y docentes; rol Invitado por defecto</td>
+<td>Enlace de verificación por correo</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="card"><h2>4. Matriz de riesgos y registro de incidentes</h2>
+<h3>4.1 Archivos</h3>
+<ul>
+<li><code>reports/security/Matriz de Riesgos SI - LabConnect.xlsx</code>: copia de la plantilla "U3 MatrizRiesgos SI UCB Est" con 9 riesgos.</li>
+<li><code>reports/security/Registro de Incidentes SI - LabConnect.xlsx</code>: copia de la plantilla "SIS 321 U3 Análisis de Incidentes y registro" con 7 incidentes.</li>
+</ul>
+<p>Ambos mantienen el título, las columnas, los colores y las hojas originales.</p>
+<h3>4.2 Escalas usadas</h3>
+<p><strong>Matriz de riesgos</strong> (hoja MatrizCalor de la plantilla):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rango de riesgo (P × I)</th>
+<th>Nivel</th>
+<th>Tratamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 a 4</td>
+<td><span class="tag low">Bajo</span></td>
+<td><span class="tag ok">Aceptar</span></td>
+</tr>
+<tr>
+<td>5 a 9</td>
+<td><span class="tag mod">Moderado</span></td>
+<td><span class="tag mod">Reducir</span></td>
+</tr>
+<tr>
+<td>10 a 16</td>
+<td><span class="tag high">Alto</span></td>
+<td>Evitar, compartir o reducir</td>
+</tr>
+<tr>
+<td>20 a 25</td>
+<td>Extremo</td>
+<td>Atención inmediata</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Clasificación de incidentes</strong> (imagen "Clasificación de incidentes de SI"):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Urgencia \ Impacto</th>
+<th>Alto</th>
+<th>Medio</th>
+<th>Bajo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alta</td>
+<td><span class="tag crit">Crítico</span></td>
+<td><span class="tag crit">Crítico</span></td>
+<td><span class="tag mod">Moderado</span></td>
+</tr>
+<tr>
+<td>Media</td>
+<td><span class="tag crit">Crítico</span></td>
+<td><span class="tag mod">Moderado</span></td>
+<td><span class="tag low">Leve</span></td>
+</tr>
+<tr>
+<td>Baja</td>
+<td><span class="tag mod">Moderado</span></td>
+<td><span class="tag low">Leve</span></td>
+<td><span class="tag low">Leve</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.3 Riesgos registrados</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">No.</th>
+<th>Activo</th>
+<th>Riesgo</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">I</th>
+<th style="text-align: right;">Inherente</th>
+<th>Nivel</th>
+<th style="text-align: right;">Residual</th>
+<th>Nivel residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>API Gateway</td>
+<td>Cabeceras de seguridad faltantes</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td><span class="tag mod">Moderado</span></td>
+<td style="text-align: right;">1</td>
+<td><span class="tag low">Bajo</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>role-service</td>
+<td>Errores 500 por credenciales inválidas</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td><span class="tag mod">Moderado</span></td>
+<td style="text-align: right;">2</td>
+<td><span class="tag low">Bajo</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Plataforma de usuarios</td>
+<td>Credenciales compartidas en el chat</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td><span class="tag high">Alto</span></td>
+<td style="text-align: right;">10</td>
+<td><span class="tag high">Alto</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Plataforma de usuarios</td>
+<td>Enumeración de cuentas en el registro</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td><span class="tag high">Alto</span></td>
+<td style="text-align: right;">12</td>
+<td><span class="tag high">Alto</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Plataforma de usuarios</td>
+<td>Registro sin verificación de correo</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td><span class="tag high">Alto</span></td>
+<td style="text-align: right;">6</td>
+<td><span class="tag mod">Moderado</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Plataforma de usuarios</td>
+<td>Tipo de usuario declarado por el solicitante</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td><span class="tag mod">Moderado</span></td>
+<td style="text-align: right;">2</td>
+<td><span class="tag low">Bajo</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>auth-service</td>
+<td>Falta de pistas de auditoría</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td><span class="tag high">Alto</span></td>
+<td style="text-align: right;">3</td>
+<td><span class="tag low">Bajo</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Reservas</td>
+<td>Falta de trazabilidad de reservas</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td><span class="tag mod">Moderado</span></td>
+<td style="text-align: right;">4</td>
+<td><span class="tag low">Bajo</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Inventario, roles, insumos</td>
+<td>Falta de trazabilidad en operaciones críticas</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td><span class="tag mod">Moderado</span></td>
+<td style="text-align: right;">9</td>
+<td><span class="tag mod">Moderado</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los riesgos 3, 4 y 5 quedan altos o moderados porque sus controles están pendientes. Eso se dice en la matriz; no se ocultó.</p>
+<h3>4.4 Incidentes registrados</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">No.</th>
+<th>Descripción</th>
+<th>Ocurrencia</th>
+<th>Solución</th>
+<th>Impacto</th>
+<th>Urgencia</th>
+<th>Criticidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Errores 500 en <code>/api/v1/roles</code></td>
+<td>02/12/2026</td>
+<td>03/12/2026</td>
+<td>Medio</td>
+<td>Media</td>
+<td><span class="tag mod">Moderado</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Cabecera <code>X-Content-Type-Options</code> ausente</td>
+<td>02/12/2026</td>
+<td>03/12/2026</td>
+<td><span class="tag low">Bajo</span></td>
+<td>Baja</td>
+<td><span class="tag low">Leve</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Cabecera <code>Cross-Origin-Resource-Policy</code> ausente</td>
+<td>02/12/2026</td>
+<td>03/12/2026</td>
+<td><span class="tag low">Bajo</span></td>
+<td>Baja</td>
+<td><span class="tag low">Leve</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Credenciales compartidas en el chat</td>
+<td>02/12/2026</td>
+<td><span class="tag warn">Pendiente</span></td>
+<td><span class="tag high">Alto</span></td>
+<td>Alta</td>
+<td><span class="tag crit">Crítico</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Credenciales de PocketBase rechazadas; servicios sin conexión</td>
+<td>03/12/2026</td>
+<td>03/12/2026</td>
+<td><span class="tag high">Alto</span></td>
+<td>Alta</td>
+<td><span class="tag crit">Crítico</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Registro revela cuentas existentes</td>
+<td>02/12/2026</td>
+<td><span class="tag warn">Pendiente</span></td>
+<td>Medio</td>
+<td>Media</td>
+<td><span class="tag mod">Moderado</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Registro sin verificación de correo</td>
+<td>02/12/2026</td>
+<td><span class="tag warn">Pendiente</span></td>
+<td>Medio</td>
+<td>Media</td>
+<td><span class="tag mod">Moderado</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nota: en el ejemplo de tu plantilla, la fila 5 (impacto Medio, urgencia Alta) aparece como "Moderado", pero la imagen de clasificación marca esa combinación como Crítico. Usé la imagen. Ningún incidente de este registro tiene esa combinación.</p>
+<h3>4.5 Dónde se usan en la app</h3>
+<p>Ruta: <strong>Seguridad → Matriz y registro</strong>.
+- <strong>Matriz de riesgos:</strong> formulario para agregar, editar y eliminar. Calcula el riesgo inherente y residual con P × I y muestra el nivel. Botón <strong>Exportar CSV</strong>.
+- <strong>Registro de incidentes:</strong> muestra la matriz de clasificación arriba. Calcula la criticidad con la tabla de la sección 4.2. Botón <strong>Exportar CSV</strong>.</p>
+<p><strong>Limitación:</strong> estos registros se guardan en el navegador de cada computadora (<code>localStorage</code>). No se ven desde otra computadora ni se pierden de forma controlada. Para compartirlos hay que crear colecciones en PocketBase, lo que requiere confirmación.</p>
+</section>
+<section class="card"><h2>5. Punto 14 — Logs de aplicación y de seguridad</h2>
+<h3>5.1 Formato de cada línea de log</h3>
+<p>Todos los logs de los servicios salen por consola en JSON, una línea por evento:</p>
+<pre><code class="language-json">{&quot;timestamp&quot;: &quot;2026-12-03T20:52:30+00:00&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;service&quot;: &quot;auth-service&quot;, &quot;logger&quot;: &quot;labconnect.security&quot;, &quot;message&quot;: &quot;auth.login.succeeded&quot;, &quot;action&quot;: &quot;auth.login.succeeded&quot;, &quot;actor_email&quot;: &quot;usuario@ucb.edu.bo&quot;, &quot;actor_id&quot;: &quot;abc123&quot;, &quot;result&quot;: &quot;success&quot;, &quot;target_type&quot;: &quot;&quot;, &quot;target_id&quot;: &quot;&quot;, &quot;reason&quot;: &quot;&quot;}
+</code></pre>
+<p>Campos comunes: <code>timestamp</code>, <code>level</code>, <code>service</code>, <code>logger</code>, <code>message</code>. Los eventos de seguridad agregan <code>action</code>, <code>actor_email</code>, <code>actor_id</code>, <code>result</code>, <code>target_type</code>, <code>target_id</code> y <code>reason</code>. Los eventos de aplicación agregan los campos propios de cada evento.</p>
+<p>Los logs <strong>nunca incluyen contraseñas</strong>. Hay una prueba automatizada que verifica que los eventos de seguridad no tengan claves relacionadas con contraseñas.</p>
+<h3>5.2 Logs de seguridad y usuario (auth-service)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Cuándo</th>
+<th>Resultado</th>
+<th>Motivo registrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth.login.succeeded</code></td>
+<td>Login correcto</td>
+<td>success</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>auth.login.failed</code></td>
+<td>Contraseña incorrecta o cuenta no reconocida</td>
+<td>failed</td>
+<td><code>invalid_credentials</code></td>
+</tr>
+<tr>
+<td><code>auth.account.locked</code></td>
+<td>Tercer intento fallido; la cuenta queda bloqueada</td>
+<td>failed</td>
+<td><code>three_failed_logins</code></td>
+</tr>
+<tr>
+<td><code>auth.account.unlocked</code></td>
+<td>Un administrador desbloquea la cuenta</td>
+<td>success</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>auth.password.changed</code></td>
+<td>El usuario cambia su propia contraseña</td>
+<td>success</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>auth.password.reset</code></td>
+<td>Un administrador reinicia las credenciales</td>
+<td>success</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>auth.session.revoked</code></td>
+<td>Cierre de sesión o de todas las sesiones</td>
+<td>success</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>auth.account.registered</code></td>
+<td>Registro de cuenta nueva</td>
+<td>success</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>auth.captcha.failed</code></td>
+<td>reCAPTCHA rechazado</td>
+<td>failed</td>
+<td><code>challenge_rejected</code></td>
+</tr>
+<tr>
+<td><code>auth.captcha.unavailable</code></td>
+<td>reCAPTCHA no disponible</td>
+<td>failed</td>
+<td><code>verification_unavailable</code></td>
+</tr>
+<tr>
+<td><code>auth.sso_login.succeeded</code></td>
+<td>Login institucional correcto</td>
+<td>success</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>auth.sso_login.blocked</code></td>
+<td>Login institucional bloqueado por cuenta bloqueada</td>
+<td>failed</td>
+<td><code>account_locked</code></td>
+</tr>
+<tr>
+<td><code>user.deactivated</code></td>
+<td>Un administrador da de baja una cuenta</td>
+<td>success</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dónde se guardan:</strong>
+1. En consola, como JSON, para revisión técnica (<code>docker logs auth-service</code>).
+2. En PocketBase, en la colección <code>security_audit_event</code>. Si PocketBase no responde, el evento sigue saliendo por consola.</p>
+<p><strong>Quién lo ve:</strong> el rol <strong>OSI - Auditor de Seguridad</strong> consulta los eventos en <strong>Seguridad → Actividad del sistema</strong>, mediante <code>/v1/security/audit-events</code>, que exige el permiso <code>consultar_auditoria_seguridad</code>. Un usuario sin ese permiso recibe 403.</p>
+<p><strong>Estado actual:</strong> en la sesión en curso, el contador de eventos de seguridad en consola es 0 desde el último reinicio de auth-service. Se va llenando conforme alguien hace login, registro o cambios. Eso es el comportamiento esperado.</p>
+<h3>5.3 Logs de aplicación (funcionalidades críticas)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Evento</th>
+<th>Cuándo</th>
+<th>Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reservation-service</td>
+<td><code>reservation.created</code></td>
+<td>Se crea una reserva</td>
+<td><code>reservation_id</code>, <code>laboratory_id</code>, <code>requested_by</code>, <code>status</code></td>
+</tr>
+<tr>
+<td>reservation-service</td>
+<td><code>reservation.cancelled</code></td>
+<td>Se cancela una reserva</td>
+<td><code>reservation_id</code>, <code>laboratory_id</code>, <code>cancelled_by</code>, <code>requested_by</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pendientes de logs de aplicación:</strong>
+- inventory-service: préstamos y movimientos de equipos.
+- role-service: cambios de roles.
+- supply-reservation-service: reservas de insumos.</p>
+<p>Estos servicios no tienen logs de aplicación todavía. La matriz de riesgos los registra como riesgo 9.</p>
+<h3>5.4 Pruebas automatizadas de logs</h3>
+<ul>
+<li><code>auth-service/tests/test_security_logging.py</code>: 3 pruebas. Formato JSON, registro de eventos aunque PocketBase falle, y ausencia de campos de contraseña.</li>
+<li><code>auth-service/tests/test_osi_audit_visibility.py</code>: 2 pruebas. Un usuario OSI ve <code>auth.account.registered</code> y <code>auth.login.succeeded</code>; un estudiante recibe 403.</li>
+</ul>
+</section>
+<section class="card"><h2>6. Registro de usuarios</h2>
+<h3>6.1 Reglas implementadas</h3>
+<p><strong>Estudiante:</strong>
+- Correo generado: <code>nombre.apellido@ucb.edu.bo</code>. Ejemplo: <code>ana.quispe@ucb.edu.bo</code>.
+- Si ya existe, agrega la inicial del segundo apellido al final: <code>ana.quispem@ucb.edu.bo</code>.
+- Si ya existe y no se ingresó segundo apellido, pide ingresarlo.</p>
+<p><strong>Docente:</strong>
+- Correo generado: inicial del primer nombre más el apellido: <code>crojas@ucb.edu.bo</code>.
+- Si ya existe, agrega la inicial del segundo apellido: <code>crojasv@ucb.edu.bo</code>.
+- Este formato lo elegí porque tu instrucción no indicaba punto. Si lo quieres con punto (<code>c.rojas</code>), es un cambio pequeño.</p>
+<p><strong>Externo:</strong>
+- Escribe su propio correo. Debe tener formato válido y no puede terminar en <code>@ucb.edu.bo</code>.
+- Si ya está registrado, se rechaza.</p>
+<p><strong>Reglas comunes:</strong>
+- Los acentos y la ñ se quitan del correo: José Ñuñez → <code>jose.nunez@ucb.edu.bo</code>.
+- La contraseña cumple la política: 12 a 128 caracteres, mayúscula, minúscula, número y símbolo.
+- Todas las cuentas nuevas reciben el rol <strong>Invitado</strong>. Los permisos los asigna un administrador.
+- El correo se genera en el backend, no en el navegador. La vista previa del formulario solo es informativa.</p>
+<h3>6.2 Pruebas</h3>
+<ul>
+<li>13 pruebas en <code>auth-service/tests/test_registration.py</code>: formatos de estudiante, docente y externo; duplicados; acentos; correos de dominio UCB para externos; formato inválido; contraseñas débiles; confirmación distinta; fallo de almacenamiento (503).</li>
+<li>Verificación por API a través del gateway: estudiante, duplicado con segundo apellido, duplicado sin segundo apellido (400), docente, externo propio (201) y externo con dominio UCB (400).</li>
+</ul>
+<h3>6.3 Limitaciones</h3>
+<ul>
+<li>No hay verificación de correo. Cualquiera puede registrar un correo que no es suyo. Está en la matriz como riesgo 5.</li>
+<li>El tipo de usuario lo elige el solicitante. Como todos reciben Invitado, no obtiene permisos extra por elegir "Docente".</li>
+</ul>
+</section>
+<section class="card"><h2>7. Cuenta OSI y prueba de auditoría</h2>
+<h3>7.1 Estado de las cuentas de prueba en PocketBase</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Existe</th>
+<th>Autentica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prueba.admin@ucb.edu.bo</td>
+<td><span class="tag ok">Sí</span></td>
+<td><span class="tag ok">Sí</span></td>
+</tr>
+<tr>
+<td>prueba.accesos@ucb.edu.bo</td>
+<td><span class="tag ok">Sí</span></td>
+<td><span class="tag ok">Sí</span></td>
+</tr>
+<tr>
+<td>prueba.encargado@ucb.edu.bo</td>
+<td><span class="tag ok">Sí</span></td>
+<td><span class="tag ok">Sí</span></td>
+</tr>
+<tr>
+<td>prueba.docente@ucb.edu.bo</td>
+<td><span class="tag bad">No</span></td>
+<td><span class="tag bad">No</span></td>
+</tr>
+<tr>
+<td>prueba.estudiante@ucb.edu.bo</td>
+<td><span class="tag bad">No</span></td>
+<td><span class="tag bad">No</span></td>
+</tr>
+<tr>
+<td>prueba.invitado@ucb.edu.bo</td>
+<td><span class="tag bad">No</span></td>
+<td><span class="tag bad">No</span></td>
+</tr>
+<tr>
+<td>prueba.osi@ucb.edu.bo</td>
+<td>Sí (creada el 03/12/2026)</td>
+<td><span class="tag ok">Sí</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>La cuenta OSI se creó con el repositorio de la aplicación, con rol <strong>OSI - Auditor de Seguridad</strong>, activa y con autenticación local. El rol existe en PocketBase.</p>
+<h3>7.2 Qué falta verificar</h3>
+<ul>
+<li>Entrar con <code>prueba.osi@ucb.edu.bo</code> en <code>http://localhost:5173</code> y abrir <strong>Seguridad → Actividad del sistema</strong>. Ahí deben aparecer los eventos de login y registro.</li>
+<li>Confirmar que el rol OSI tiene el permiso <code>consultar_auditoria_seguridad</code> en PocketBase. Si la lista sale vacía o no aparece el menú, es un problema de permisos del rol.</li>
+</ul>
+</section>
+<section class="card"><h2>8. Cómo verificar todo paso a paso</h2>
+<ol>
+<li><strong>Backend:</strong> <code>cd auth-service &amp;&amp; python -m pytest -q</code>. Debe mostrar 124 pruebas pasando.</li>
+<li><strong>Gateway:</strong> <code>curl -i http://localhost:8000/health</code>. Debe responder 200 con <code>X-Content-Type-Options: nosniff</code>.</li>
+<li><strong>Frontend:</strong> abrir <code>http://localhost:5173</code>. Pestaña <strong>Registrarse</strong>: probar Estudiante, Docente y Externo, y ver cómo cambia la vista previa del correo.</li>
+<li><strong>Seguridad:</strong> entrar con una cuenta de rol OSI o Administrador de Accesos y abrir <strong>Seguridad</strong>. Revisar las pestañas:
+   - <strong>Actividad del sistema:</strong> eventos de seguridad.
+   - <strong>Correcciones ZAP:</strong> hallazgos corregidos y pendientes (punto 13).
+   - <strong>Matriz y registro:</strong> matriz de riesgos y registro de incidentes, con exportación CSV.</li>
+<li><strong>Excel:</strong> abrir los dos archivos de <code>reports/security/</code>.</li>
+<li><strong>ZAP:</strong> <code>SCAN_MODE=api sh scripts/run_zap_scan.sh http://host.docker.internal:8000/openapi.json reports/zap/nuevo</code>.</li>
+</ol>
+</section>
+<section class="card"><h2>9. Lo que no está terminado</h2>
+<ol>
+<li>Rotación de credenciales de PocketBase y <code>SECRET_KEY</code> (hallazgo 4).</li>
+<li>Límite de intentos y mensaje genérico en el registro (hallazgo 5).</li>
+<li>Verificación de correo en el registro (hallazgo 6).</li>
+<li>Logs de aplicación en inventory-service, role-service y supply-reservation-service.</li>
+<li>Login OSI verificado en el navegador.</li>
+<li>Matriz y registro compartidos entre computadoras. Hoy se guardan en cada navegador.</li>
+<li>Acceso desde otra computadora: hay que cambiar las URLs del frontend, agregar el origen en CORS y registrar la IP en reCAPTCHA.</li>
+<li>Escaneo autenticado de ZAP y escaneo de los servicios internos.</li>
+<li>Las 18 pruebas de reservation-service que ya fallaban.</li>
+<li>Commit de los cambios y decisión sobre <code>reports/</code> (no está en <code>.gitignore</code>).</li>
+</ol>
+</section>
+<section class="card"><h2>10. Archivos principales de esta entrega</h2>
+<p><strong>Backend:</strong>
+- <code>auth-service/app/application/use_cases/account_registration.py</code>: registro y reglas de correo.
+- <code>auth-service/app/domain/institutional_email.py</code>: generación de correos.
+- <code>auth-service/app/infrastructure/logging_config.py</code>: formato JSON y eventos.
+- <code>auth-service/app/interfaces/http/router.py</code>: endpoints de registro y auditoría.
+- <code>api-gateway/app/main.py</code>: cabeceras de seguridad.
+- <code>reservation-service/app/api/v1/endpoints/reservations.py</code>: logs de reservas.</p>
+<p><strong>Frontend:</strong>
+- <code>src/features/auth/components/RegisterForm.jsx</code> y <code>AuthField.jsx</code>: registro.
+- <code>src/features/auth/pages/LoginView.jsx</code>: login con diseño nuevo.
+- <code>src/features/security/pages/SecurityAuditPage.jsx</code>: pestañas de seguridad.
+- <code>src/features/security/components/RemediationReport.jsx</code>: correcciones ZAP.
+- <code>src/features/security/components/SecurityRegistries.jsx</code>: matriz y registro.</p>
+<p><strong>Reportes:</strong>
+- <code>reports/zap/api-before/</code> y <code>reports/zap/api-after/</code>.
+- <code>reports/security/13_14_correcciones_y_logs.md</code>.
+- <code>reports/security/Matriz de Riesgos SI - LabConnect.xlsx</code>.
+- <code>reports/security/Registro de Incidentes SI - LabConnect.xlsx</code>.
+- <code>reports/security/INFORME_DETALLADO_SEGURIDAD.md</code>: este informe.</p></section>
+</main>
+<footer>LabConnect · Informe generado a partir de los datos de la sesión de trabajo · Para guardar en PDF usa Imprimir → Guardar como PDF</footer>
+</body></html>

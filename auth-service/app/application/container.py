@@ -1,3 +1,4 @@
+from app.application.use_cases.account_registration import RegisterAccount
 from app.application.use_cases.login_user import LoginUser
 from app.application.use_cases.login_with_google import LoginWithGoogle
 from app.application.use_cases.validate_token import ValidateToken
@@ -33,3 +34,4 @@ login_with_google_use_case = LoginWithGoogle(
     verifier=GoogleIdentityTokenVerifier(settings.google_client_id),
 )
 validate_token_use_case = ValidateToken()
+register_account_use_case = RegisterAccount(repository=user_repository)
