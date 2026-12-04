@@ -8,6 +8,7 @@ from app.application.container import _pb_client, stock_item_repo, stock_movemen
 from app.core.config import settings
 from app.core.dependencies import ensure_any_permission, get_current_user, security
 from app.core.locks import stock_item_lock_registry
+from app.infrastructure.filters import escape_filter_value
 from app.schemas.supply_reservation import (
     SupplyReservationCreate,
     SupplyReservationResponse,
@@ -41,7 +42,7 @@ def _managed_laboratory_ids(current_user: dict) -> set[str]:
     while True:
         payload = _pb_client.request(
             "GET", "/api/collections/laboratory/records",
-            params={"page": page, "perPage": 200, "filter": f'manager = "{user_id}"'},
+            params={"page": page, "perPage": 200, "filter": f'manager = "{escape_filter_value(user_id)}"'},
         )
         if not isinstance(payload, dict):
             return result

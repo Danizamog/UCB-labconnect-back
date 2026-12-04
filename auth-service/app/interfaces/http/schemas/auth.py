@@ -1,5 +1,3 @@
-from typing import Literal
-
 from pydantic import BaseModel, Field
 
 
@@ -16,12 +14,10 @@ class LoginCaptchaConfigResponse(BaseModel):
 
 
 class RegisterRequest(BaseModel):
-    user_type: Literal["estudiante", "docente", "externo"]
     first_name: str = Field(min_length=2, max_length=60)
     last_name: str = Field(min_length=2, max_length=60)
-    second_last_name: str = Field(default="", max_length=60)
     institution: str = Field(min_length=2, max_length=120)
-    email: str | None = Field(default=None, max_length=254)
+    email: str = Field(min_length=5, max_length=254)
     password: str = Field(min_length=12, max_length=128)
     password_confirm: str = Field(min_length=12, max_length=128)
 

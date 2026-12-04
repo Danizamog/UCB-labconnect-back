@@ -365,10 +365,8 @@ def register(payload: RegisterRequest) -> TokenResponse:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="La confirmacion no coincide")
     try:
         email = register_account_use_case.execute(
-            user_type=payload.user_type,
             first_name=payload.first_name,
             last_name=payload.last_name,
-            second_last_name=payload.second_last_name,
             email=payload.email,
             password=payload.password,
         )

@@ -24,12 +24,10 @@ def _register(client: TestClient, first_name: str, password: str) -> str:
     response = client.post(
         "/v1/auth/register",
         json={
-            "user_type": "estudiante",
             "first_name": first_name,
             "last_name": "Regla",
-            "second_last_name": "",
             "institution": "Universidad Catolica Boliviana",
-            "email": None,
+            "email": f"{first_name.lower()}.regla@gmail.com",
             "password": password,
             "password_confirm": password,
         },

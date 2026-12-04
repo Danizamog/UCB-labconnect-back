@@ -11,14 +11,12 @@ from app.main import app
 PASSWORD = "Registro2026!seguro"
 
 
-def _payload(**overrides) -> dict:
+def _payload(email: str, **overrides) -> dict:
     body = {
-        "user_type": "estudiante",
-        "first_name": "Ana",
-        "last_name": "Quispe",
-        "second_last_name": "",
-        "institution": "Universidad Catolica Boliviana",
-        "email": None,
+        "first_name": "Pedro",
+        "last_name": "Mamani",
+        "institution": "Empresa Particular",
+        "email": email,
         "password": PASSWORD,
         "password_confirm": PASSWORD,
     }
@@ -26,122 +24,72 @@ def _payload(**overrides) -> dict:
     return body
 
 
-def test_student_gets_name_surname_institutional_email_and_guest_session():
+def test_external_registration_creates_active_guest_and_returns_session():
     client = TestClient(app)
+    email = "pedro.mamani@gmail.com"
 
-    response = client.post("/v1/auth/register", json=_payload(first_name="Lucia", last_name="Ortiz", user_type="estudiante"))
+    response = client.post("/v1/auth/register", json=_payload(email))
 
     assert response.status_code == 201
-    user = user_repository.get_by_username("lucia.ortiz@ucb.edu.bo")
-    assert user is not None
-    assert user.role == "Invitado"
+    user = user_repository.get_by_username(email)
     assert user.is_active is True
+    assert user.role == "Invitado"
+    assert user.name == "Pedro Mamani"
     me = client.get("/v1/users/me", headers={"Authorization": f"Bearer {response.json()['access_token']}"})
     assert me.status_code == 200
 
 
-def test_student_duplicate_uses_second_surname_initial():
+def test_email_is_normalized_to_lowercase():
     client = TestClient(app)
-    client.post("/v1/auth/register", json=_payload(first_name="Marco", last_name="Flores", second_last_name="Soto"))
 
-    response = client.post("/v1/auth/register", json=_payload(first_name="Marco", last_name="Flores", second_last_name="Mendez"))
+    response = client.post("/v1/auth/register", json=_payload("Rosa.Vidal@Hotmail.COM", first_name="Rosa", last_name="Vidal"))
 
     assert response.status_code == 201
-    assert user_repository.get_by_username("marco.floress@ucb.edu.bo") is None
-    assert user_repository.get_by_username("marco.flores@ucb.edu.bo") is not None
-    assert user_repository.get_by_username("marco.floresm@ucb.edu.bo") is not None
+    assert user_repository.get_by_username("rosa.vidal@hotmail.com") is not None
 
 
-def test_student_duplicate_without_second_surname_asks_for_it():
+def test_registered_account_can_login_with_same_password():
     client = TestClient(app)
-    client.post("/v1/auth/register", json=_payload(first_name="Diego", last_name="Lima", second_last_name="Rios"))
+    email = "login.externo@outlook.com"
+    client.post("/v1/auth/register", json=_payload(email))
 
-    response = client.post("/v1/auth/register", json=_payload(first_name="Diego", last_name="Lima", second_last_name=""))
+    login = client.post("/v1/auth/login", json={"username": email, "password": PASSWORD})
+
+    assert login.status_code == 200
+
+
+def test_university_email_cannot_register_and_is_sent_to_google():
+    client = TestClient(app)
+
+    response = client.post("/v1/auth/register", json=_payload("alguien@ucb.edu.bo"))
 
     assert response.status_code == 400
-    assert "segundo apellido" in response.json()["detail"]
+    assert "Google institucional" in response.json()["detail"]
+    assert user_repository.get_by_username("alguien@ucb.edu.bo") is None
 
 
-def test_accents_and_enye_are_removed_from_generated_email():
+def test_university_email_with_different_case_is_also_rejected():
     client = TestClient(app)
 
-    response = client.post("/v1/auth/register", json=_payload(first_name="José", last_name="Ñuñez", user_type="estudiante"))
-
-    assert response.status_code == 201
-    assert user_repository.get_by_username("jose.nunez@ucb.edu.bo") is not None
-
-
-def test_teacher_gets_initial_of_first_name_plus_surname():
-    client = TestClient(app)
-
-    response = client.post("/v1/auth/register", json=_payload(user_type="docente", first_name="Carlos", last_name="Rojas"))
-
-    assert response.status_code == 201
-    assert user_repository.get_by_username("crojas@ucb.edu.bo") is not None
-
-
-def test_teacher_duplicate_uses_second_surname_initial():
-    client = TestClient(app)
-    client.post("/v1/auth/register", json=_payload(user_type="docente", first_name="Elena", last_name="Vaca", second_last_name="Luna"))
-
-    response = client.post(
-        "/v1/auth/register",
-        json=_payload(user_type="docente", first_name="Elena", last_name="Vaca", second_last_name="Paz"),
-    )
-
-    assert response.status_code == 201
-    assert user_repository.get_by_username("evacap@ucb.edu.bo") is not None
-
-
-def test_external_user_can_use_own_email():
-    client = TestClient(app)
-
-    response = client.post(
-        "/v1/auth/register",
-        json=_payload(user_type="externo", first_name="Pedro", last_name="Mamani", email="Pedro.Mamani@gmail.com"),
-    )
-
-    assert response.status_code == 201
-    assert user_repository.get_by_username("pedro.mamani@gmail.com") is not None
-
-
-def test_external_user_cannot_claim_institutional_domain():
-    client = TestClient(app)
-
-    response = client.post(
-        "/v1/auth/register",
-        json=_payload(user_type="externo", first_name="Rosa", last_name="Vidal", email="rosa.vidal@ucb.edu.bo"),
-    )
-
-    assert response.status_code == 400
-    assert user_repository.get_by_username("rosa.vidal@ucb.edu.bo") is None
-
-
-def test_external_user_needs_valid_email():
-    client = TestClient(app)
-
-    response = client.post(
-        "/v1/auth/register",
-        json=_payload(user_type="externo", first_name="Rosa", last_name="Vidal", email="no-es-correo"),
-    )
+    response = client.post("/v1/auth/register", json=_payload("Alguien@UCB.EDU.BO"))
 
     assert response.status_code == 400
 
 
-def test_external_email_already_registered_is_rejected():
+def test_lookalike_domain_is_a_valid_external_email():
     client = TestClient(app)
-    client.post(
-        "/v1/auth/register",
-        json=_payload(user_type="externo", first_name="Sara", last_name="Nina", email="sara.nina@hotmail.com"),
-    )
 
-    response = client.post(
-        "/v1/auth/register",
-        json=_payload(user_type="externo", first_name="Sara", last_name="Nina", email="sara.nina@hotmail.com"),
-    )
+    response = client.post("/v1/auth/register", json=_payload("persona@ucb.edu.bo.evil.com", first_name="Persona", last_name="Externa"))
 
-    assert response.status_code == 400
-    assert "Ya existe una cuenta" in response.json()["detail"]
+    assert response.status_code == 201
+
+
+def test_rejects_invalid_email_format():
+    client = TestClient(app)
+
+    for bad in ("no-es-correo", "sin@dominio", "dos@@arroba.com", "con espacio@gmail.com"):
+        response = client.post("/v1/auth/register", json=_payload(bad))
+        assert response.status_code == 400, bad
 
 
 def test_rejects_weak_password_with_policy_message():
@@ -149,20 +97,44 @@ def test_rejects_weak_password_with_policy_message():
 
     response = client.post(
         "/v1/auth/register",
-        json=_payload(first_name="Debil", last_name="Clave", password="sinmayusculas2026!", password_confirm="sinmayusculas2026!"),
+        json=_payload("debil@gmail.com", password="sinmayusculas2026!", password_confirm="sinmayusculas2026!"),
     )
 
     assert response.status_code == 400
     assert "mayuscula" in response.json()["detail"]
+    assert user_repository.get_by_username("debil@gmail.com") is None
 
 
 def test_rejects_password_confirmation_mismatch():
     client = TestClient(app)
 
-    response = client.post("/v1/auth/register", json=_payload(first_name="Confirma", last_name="Mal", password_confirm="OtraClave2026!x"))
+    response = client.post("/v1/auth/register", json=_payload("confirma@gmail.com", password_confirm="OtraClave2026!x"))
 
     assert response.status_code == 400
     assert response.json()["detail"] == "La confirmacion no coincide"
+
+
+def test_duplicate_registration_is_rejected():
+    client = TestClient(app)
+    email = "duplicado@gmail.com"
+    client.post("/v1/auth/register", json=_payload(email))
+
+    response = client.post("/v1/auth/register", json=_payload(email))
+
+    assert response.status_code == 400
+    assert "Ya existe una cuenta" in response.json()["detail"]
+
+
+def test_old_payload_with_user_type_fields_is_still_accepted_but_ignored():
+    client = TestClient(app)
+
+    response = client.post(
+        "/v1/auth/register",
+        json={**_payload("compat@gmail.com"), "user_type": "docente", "second_last_name": ""},
+    )
+
+    assert response.status_code == 201
+    assert user_repository.get_by_username("compat@gmail.com").role == "Invitado"
 
 
 def test_registration_failure_in_storage_returns_503(monkeypatch):
@@ -172,6 +144,6 @@ def test_registration_failure_in_storage_returns_503(monkeypatch):
     monkeypatch.setattr(user_repository, "save_with_password", broken)
     client = TestClient(app)
 
-    response = client.post("/v1/auth/register", json=_payload(first_name="Storage", last_name="Caido"))
+    response = client.post("/v1/auth/register", json=_payload("almacen.caido@gmail.com"))
 
     assert response.status_code == 503

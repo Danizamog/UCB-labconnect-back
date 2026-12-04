@@ -36,12 +36,10 @@ def test_osi_auditor_sees_registration_and_login_events():
     registration = client.post(
         "/v1/auth/register",
         json={
-            "user_type": "estudiante",
             "first_name": "Lucia",
             "last_name": "Auditoria",
-            "second_last_name": "",
             "institution": "Universidad Catolica Boliviana",
-            "email": None,
+            "email": "lucia.auditoria@gmail.com",
             "password": PASSWORD,
             "password_confirm": PASSWORD,
         },
@@ -61,12 +59,10 @@ def test_user_without_audit_permission_cannot_read_audit_events():
     registration = client.post(
         "/v1/auth/register",
         json={
-            "user_type": "estudiante",
             "first_name": "Sin",
             "last_name": "Permiso",
-            "second_last_name": "",
             "institution": "Universidad Catolica Boliviana",
-            "email": None,
+            "email": "sin.permiso@gmail.com",
             "password": PASSWORD,
             "password_confirm": PASSWORD,
         },
