@@ -87,7 +87,7 @@ async def proxy_roles_root(request: Request) -> Response:
 # Security - Auth Service (OSI read-only)
 @router.api_route(
     "/api/v1/security/{path:path}",
-    methods=["GET", "OPTIONS"],
+    methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
 )
 async def proxy_security_path(path: str, request: Request) -> Response:
     target_url = f"{settings.auth_service_url}/v1/security/{path}"

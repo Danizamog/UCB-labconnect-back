@@ -67,6 +67,7 @@ class Settings:
     pocketbase_timeout_seconds: float = float(os.getenv("POCKETBASE_TIMEOUT_SECONDS", "10"))
     pocketbase_roles_collection: str = os.getenv("POCKETBASE_ROLES_COLLECTION", "role").strip() or "role"
     default_sso_role_name: str = os.getenv("DEFAULT_SSO_ROLE_NAME", "Estudiante").strip() or "Estudiante"
+    registration_role_name: str = os.getenv("REGISTRATION_ROLE_NAME", "Invitado").strip() or "Invitado"
 
 
 settings = Settings()

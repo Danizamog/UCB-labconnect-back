@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 logger = logging.getLogger(__name__)
 
 from app.application.container import lab_access_session_repo, lab_reservation_repo, tutorial_session_repo, user_penalty_repo
+from app.infrastructure.logging_config import log_app_event
 from app.application.container import lab_block_repo, lab_schedule_repo, laboratory_access_repo
 from app.application.laboratory_access import ensure_user_can_reserve_laboratory
 from app.application.schedule_conflicts import ensure_no_classes_or_blocks
@@ -1062,6 +1063,13 @@ async def create_reservation(body: LabReservationCreate, current_user: dict = De
                 detail="No se pudo guardar la reserva",
             ) from exc
 
+    log_app_event(
+        "reservation.created",
+        reservation_id=created.id,
+        laboratory_id=created.laboratory_id,
+        requested_by=created.requested_by,
+        status=created.status,
+    )
     await _broadcast_reservation_event("create", _serialize_reservation(created))
     return _serialize_reservation(created)
 
@@ -1463,6 +1471,13 @@ async def cancel_reservation(reservation_id: str, current_user: dict = Depends(g
     if reservation.status == "approved":
         await _notify_operations_reservation_cancelled(cancelled, current_user)
 
+    log_app_event(
+        "reservation.cancelled",
+        reservation_id=reservation_id,
+        laboratory_id=cancelled.laboratory_id,
+        cancelled_by=current_user.get("user_id") or "",
+        requested_by=cancelled.requested_by,
+    )
     enriched = _serialize_reservation(cancelled)
     await _broadcast_reservation_event("update", enriched)
     return enriched

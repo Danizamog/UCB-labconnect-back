@@ -7,6 +7,10 @@ from app.infrastructure.pocketbase_base import PocketBaseClient
 _COLLECTION = "stock_movement"
 
 
+def _escape_filter_value(value: str) -> str:
+    return str(value).replace("\\", "\\\\").replace('"', '\\"')
+
+
 class StockMovementRecord:
     def __init__(self, data: dict) -> None:
         self.id: str = data.get("id", "")
@@ -59,7 +63,7 @@ class StockMovementRepository:
             "page": 1,
         }
         if stock_item_id:
-            params["filter"] = f'stock_item_id = "{stock_item_id}"'
+            params["filter"] = f'stock_item_id = "{_escape_filter_value(stock_item_id)}"'
 
         try:
             data = self._client.request("GET", self._base, params=params)
@@ -85,7 +89,7 @@ class StockMovementRepository:
             data = self._client.request("GET", self._base, params={
                 "perPage": 200,
                 "page": page,
-                "filter": f'stock_item_id = "{stock_item_id}"',
+                "filter": f'stock_item_id = "{_escape_filter_value(stock_item_id)}"',
             })
             if not isinstance(data, dict) or not isinstance(data.get("items"), list):
                 raise ValueError("No se pudo verificar el historial de prestamos")

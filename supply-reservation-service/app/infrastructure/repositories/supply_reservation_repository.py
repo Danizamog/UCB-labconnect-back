@@ -1,6 +1,7 @@
 import httpx
 
 from app.core.config import settings
+from app.infrastructure.filters import escape_filter_value
 from app.infrastructure.pocketbase_base import PocketBaseClient
 from app.schemas.supply_reservation import SupplyReservationResponse
 
@@ -123,7 +124,7 @@ class SupplyReservationRepository:
         params = {
             "page": 1,
             "perPage": 200,
-            "filter": f'stock_item_id = "{stock_item_id}" && status = "pending"',
+            "filter": f'stock_item_id = "{escape_filter_value(stock_item_id)}" && status = "pending"',
         }
         try:
             data = self._client.request("GET", self._base, params=params)

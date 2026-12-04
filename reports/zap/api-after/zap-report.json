@@ -1,0 +1,4465 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Thu, 3 Dec 2026 20:33:27",
+	"created": "2026-12-03T20:33:27.984722115Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "156"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "12"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "86"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "16"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "23"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.OPTIONS",
+			"description": "Percentage of endpoints with method OPTIONS",
+			"statistic": "15"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "14"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "14"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "14"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "419"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "6"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:8000",
+			"@host": "host.docker.internal",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "276",
+							"uri": "http://host.docker.internal:8000/api/auth/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://host.docker.internal:8000/api/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "277",
+							"uri": "http://host.docker.internal:8000/api/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:8000/api/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "287",
+							"uri": "http://host.docker.internal:8000/api/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "288",
+							"uri": "http://host.docker.internal:8000/api/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "198",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "291",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "73",
+							"uri": "http://host.docker.internal:8000/api/v1/areas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "295",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "67",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "300",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "144",
+							"uri": "http://host.docker.internal:8000/api/v1/availability",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "317",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "138",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "313",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "315",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "329",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "132",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "333",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "126",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "330",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "120",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "341",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "114",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "348",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "93",
+							"uri": "http://host.docker.internal:8000/api/v1/labs",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "343",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "79",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "358",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "168",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "355",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "162",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "356",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "192",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "368",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "186",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "379",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "108",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "378",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "102",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "384",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://host.docker.internal:8000/api/v1/roles",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "389",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "396",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "180",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "397",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "174",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "410",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "156",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "409",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "150",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "415",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://host.docker.internal:8000/api/v1/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "431",
+							"uri": "http://host.docker.internal:8000/api/v1/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "436",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "256",
+							"uri": "http://host.docker.internal:8000/computeMetadata/v1/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/computeMetadata\/v1\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "254",
+							"uri": "http://host.docker.internal:8000/latest/meta-data/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/latest\/meta-data\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "264",
+							"uri": "http://host.docker.internal:8000/metadata/instance",
+							"nodeName": "http:\/\/host.docker.internal:8000\/metadata\/instance",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "265",
+							"uri": "http://host.docker.internal:8000/metadata/v1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/metadata\/v1",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "258",
+							"uri": "http://host.docker.internal:8000/opc/v1/instance/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/opc\/v1\/instance\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "260",
+							"uri": "http://host.docker.internal:8000/opc/v2/instance/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/opc\/v2\/instance\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "266",
+							"uri": "http://host.docker.internal:8000/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openstack\/latest\/meta_data.json",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "222",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "422",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "200",
+							"uri": "http://host.docker.internal:8000/2731711143291648886",
+							"nodeName": "http:\/\/host.docker.internal:8000\/2731711143291648886",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "223",
+							"uri": "http://host.docker.internal:8000/api",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "426",
+							"uri": "http://host.docker.internal:8000/api/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "201",
+							"uri": "http://host.docker.internal:8000/api/5167891892165010863",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/5167891892165010863",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "435",
+							"uri": "http://host.docker.internal:8000/api/auth/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "202",
+							"uri": "http://host.docker.internal:8000/api/auth/557922920258727882",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/557922920258727882",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "491",
+							"uri": "http://host.docker.internal:8000/api/auth/actuator/health",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "439",
+							"uri": "http://host.docker.internal:8000/api/auth/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "443",
+							"uri": "http://host.docker.internal:8000/api/inventory/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "203",
+							"uri": "http://host.docker.internal:8000/api/inventory/3702628715506868643",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/3702628715506868643",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://host.docker.internal:8000/api/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "440",
+							"uri": "http://host.docker.internal:8000/api/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:8000/api/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "441",
+							"uri": "http://host.docker.internal:8000/api/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "204",
+							"uri": "http://host.docker.internal:8000/api/users/6266492330737512114",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/6266492330737512114",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "444",
+							"uri": "http://host.docker.internal:8000/api/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "224",
+							"uri": "http://host.docker.internal:8000/api/v1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "438",
+							"uri": "http://host.docker.internal:8000/api/v1/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "205",
+							"uri": "http://host.docker.internal:8000/api/v1/5275833589163378519",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/5275833589163378519",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "225",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "442",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "206",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/586434100795461377",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/586434100795461377",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "445",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "207",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/5465138613061773002",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/5465138613061773002",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "194",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "447",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "69",
+							"uri": "http://host.docker.internal:8000/api/v1/areas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "450",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "208",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/1019868677855191151",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/1019868677855191151",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "448",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "140",
+							"uri": "http://host.docker.internal:8000/api/v1/availability",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "446",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "209",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/854374569164292530",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/854374569164292530",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "134",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "451",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "57",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "449",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "210",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/8078306410456845160",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/8078306410456845160",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "51",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "452",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "128",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "460",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "211",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/7439239769699143864",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/7439239769699143864",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "122",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "457",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "116",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "455",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "212",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/6469662248456627609",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/6469662248456627609",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "110",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "459",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "81",
+							"uri": "http://host.docker.internal:8000/api/v1/labs",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "456",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "213",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/1856621955508961680",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/1856621955508961680",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "75",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "458",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "164",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "454",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "214",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/7895790842670386873",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/7895790842670386873",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "158",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "453",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "188",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "461",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "215",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/7751696437315317842",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/7751696437315317842",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "182",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "462",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "104",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "465",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "216",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/2196801061716778813",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/2196801061716778813",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "98",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "463",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://host.docker.internal:8000/api/v1/roles",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "464",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "217",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/5732046715330387655",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/5732046715330387655",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "467",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "468",
+							"uri": "http://host.docker.internal:8000/api/v1/security/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/security\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "218",
+							"uri": "http://host.docker.internal:8000/api/v1/security/614689045738662969",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/security\/614689045738662969",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "http://host.docker.internal:8000/api/v1/security/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/security\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "466",
+							"uri": "http://host.docker.internal:8000/api/v1/security/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/security\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "176",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "470",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "219",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/8972036432535508535",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/8972036432535508535",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "170",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "472",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "152",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "471",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "220",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/3009985855719466928",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/3009985855719466928",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "146",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "473",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://host.docker.internal:8000/api/v1/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "469",
+							"uri": "http://host.docker.internal:8000/api/v1/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "221",
+							"uri": "http://host.docker.internal:8000/api/v1/users/1910387133470967564",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/1910387133470967564",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "474",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "275",
+							"uri": "http://host.docker.internal:8000/api/auth/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://host.docker.internal:8000/api/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "285",
+							"uri": "http://host.docker.internal:8000/api/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://host.docker.internal:8000/api/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "279",
+							"uri": "http://host.docker.internal:8000/api/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "292",
+							"uri": "http://host.docker.internal:8000/api/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "197",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "302",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "72",
+							"uri": "http://host.docker.internal:8000/api/v1/areas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "303",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "66",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "297",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "143",
+							"uri": "http://host.docker.internal:8000/api/v1/availability",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "307",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "137",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "320",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "314",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "323",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "131",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "338",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "125",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "332",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "119",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "339",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "113",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "347",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "92",
+							"uri": "http://host.docker.internal:8000/api/v1/labs",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "344",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "365",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "167",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "366",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "161",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "363",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "191",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "372",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "185",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "371",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "107",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "386",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "101",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "381",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://host.docker.internal:8000/api/v1/roles",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "391",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "401",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://host.docker.internal:8000/api/v1/security/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/security\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "387",
+							"uri": "http://host.docker.internal:8000/api/v1/security/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/security\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "179",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "399",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "173",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "416",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "155",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "404",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "149",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "406",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://host.docker.internal:8000/api/v1/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "429",
+							"uri": "http://host.docker.internal:8000/api/v1/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "432",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path\/",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "281",
+							"uri": "http://host.docker.internal:8000/api/auth/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "50",
+							"uri": "http://host.docker.internal:8000/api/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "283",
+							"uri": "http://host.docker.internal:8000/api/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:8000/api/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "290",
+							"uri": "http://host.docker.internal:8000/api/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "293",
+							"uri": "http://host.docker.internal:8000/api/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "199",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "301",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "74",
+							"uri": "http://host.docker.internal:8000/api/v1/areas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "306",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "68",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "308",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "145",
+							"uri": "http://host.docker.internal:8000/api/v1/availability",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "319",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "139",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "318",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "62",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "310",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "325",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "133",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "334",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "127",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "336",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "121",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "352",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "115",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "354",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "96",
+							"uri": "http://host.docker.internal:8000/api/v1/labs",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "350",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "367",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "169",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "357",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "163",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "361",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "193",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "385",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "187",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "373",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "109",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "376",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "103",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "390",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://host.docker.internal:8000/api/v1/roles",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "392",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "400",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "181",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "413",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "175",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "417",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "157",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "408",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "151",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "411",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://host.docker.internal:8000/api/v1/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "420",
+							"uri": "http://host.docker.internal:8000/api/v1/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "428",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path\/",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "280",
+							"uri": "http://host.docker.internal:8000/api/auth/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "46",
+							"uri": "http://host.docker.internal:8000/api/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "284",
+							"uri": "http://host.docker.internal:8000/api/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:8000/api/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "286",
+							"uri": "http://host.docker.internal:8000/api/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "296",
+							"uri": "http://host.docker.internal:8000/api/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "195",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "298",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "70",
+							"uri": "http://host.docker.internal:8000/api/v1/areas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "305",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "64",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "311",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "141",
+							"uri": "http://host.docker.internal:8000/api/v1/availability",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "321",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "135",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "322",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "58",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "328",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "52",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "327",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "129",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "331",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "123",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "337",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "117",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "345",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "111",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "353",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
+							"uri": "http://host.docker.internal:8000/api/v1/labs",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "351",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "362",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "165",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "360",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "159",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "364",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "189",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "380",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "183",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "374",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "105",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "383",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "99",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "388",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://host.docker.internal:8000/api/v1/roles",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "394",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "402",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "177",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "403",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "171",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "412",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "153",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "414",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "147",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "427",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://host.docker.internal:8000/api/v1/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "423",
+							"uri": "http://host.docker.internal:8000/api/v1/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "430",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "282",
+							"uri": "http://host.docker.internal:8000/api/auth/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "47",
+							"uri": "http://host.docker.internal:8000/api/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "278",
+							"uri": "http://host.docker.internal:8000/api/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/inventory\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:8000/api/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "289",
+							"uri": "http://host.docker.internal:8000/api/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "294",
+							"uri": "http://host.docker.internal:8000/api/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "196",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "299",
+							"uri": "http://host.docker.internal:8000/api/v1/analytics/predict/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/analytics\/predict\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "71",
+							"uri": "http://host.docker.internal:8000/api/v1/areas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "304",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "65",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "309",
+							"uri": "http://host.docker.internal:8000/api/v1/areas/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/areas\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "142",
+							"uri": "http://host.docker.internal:8000/api/v1/availability",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "312",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "136",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "316",
+							"uri": "http://host.docker.internal:8000/api/v1/availability/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/availability\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "59",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "324",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "53",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "326",
+							"uri": "http://host.docker.internal:8000/api/v1/inventory/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/inventory\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "130",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "335",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "124",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "340",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-blocks/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-blocks\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "118",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "349",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "112",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "342",
+							"uri": "http://host.docker.internal:8000/api/v1/lab-schedules/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/lab-schedules\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "83",
+							"uri": "http://host.docker.internal:8000/api/v1/labs",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "346",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "77",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "359",
+							"uri": "http://host.docker.internal:8000/api/v1/labs/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/labs\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "166",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "369",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "160",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "370",
+							"uri": "http://host.docker.internal:8000/api/v1/notifications/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/notifications\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "190",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "377",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "184",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "375",
+							"uri": "http://host.docker.internal:8000/api/v1/penalties/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/penalties\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "106",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "382",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "100",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "395",
+							"uri": "http://host.docker.internal:8000/api/v1/reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/reservations\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://host.docker.internal:8000/api/v1/roles",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "393",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "398",
+							"uri": "http://host.docker.internal:8000/api/v1/roles/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/roles\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "178",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "418",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "172",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "405",
+							"uri": "http://host.docker.internal:8000/api/v1/supply-reservations/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/supply-reservations\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "154",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "407",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "148",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "425",
+							"uri": "http://host.docker.internal:8000/api/v1/tutorial-sessions/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/tutorial-sessions\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://host.docker.internal:8000/api/v1/users",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "424",
+							"uri": "http://host.docker.internal:8000/api/v1/users/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "434",
+							"uri": "http://host.docker.internal:8000/api/v1/users/path/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/v1\/users\/path\/",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						}
+					],
+					"count": "418",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "10"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "91",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "DELETE ",
+							"otherinfo": ""
+						},
+						{
+							"id": "87",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "89",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "OPTIONS",
+							"param": "",
+							"attack": "",
+							"evidence": "OPTIONS ",
+							"otherinfo": ""
+						},
+						{
+							"id": "85",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "PATCH ",
+							"otherinfo": ""
+						},
+						{
+							"id": "90",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "PUT ",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "10"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "88",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "84",
+							"uri": "http://host.docker.internal:8000/health",
+							"nodeName": "http:\/\/host.docker.internal:8000\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:8000/openapi.json",
+							"nodeName": "http:\/\/host.docker.internal:8000\/openapi.json",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "86",
+							"uri": "http://host.docker.internal:8000/api/auth/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/auth\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "95",
+							"uri": "http://host.docker.internal:8000/api/users/path",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/users\/path",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "4"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

@@ -13,6 +13,15 @@ class LoginCaptchaConfigResponse(BaseModel):
     site_key: str | None = None
 
 
+class RegisterRequest(BaseModel):
+    first_name: str = Field(min_length=2, max_length=60)
+    last_name: str = Field(min_length=2, max_length=60)
+    institution: str = Field(min_length=2, max_length=120)
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=12, max_length=128)
+    password_confirm: str = Field(min_length=12, max_length=128)
+
+
 class GoogleLoginRequest(BaseModel):
     credential: str = Field(min_length=1)
 

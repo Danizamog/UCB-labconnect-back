@@ -5,12 +5,13 @@ from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.application.container import (
     login_user_use_case,
     login_with_google_use_case,
+    register_account_use_case,
     session_cache,
     user_repository,
     validate_token_use_case,
@@ -18,6 +19,7 @@ from app.application.container import (
 from app.core.config import settings
 from app.domain.entities.user import User
 from app.domain.security_query import SecurityQuery
+from app.domain.security_registries import INCIDENT_COLLECTION, RISK_COLLECTION, incident_view, risk_view
 from app.domain.account_security import ACCOUNT_LOCKED_MESSAGE, AccountLockedError, LOCAL_PASSWORD_PROVIDERS, password_change_required
 from app.interfaces.http.schemas.auth import (
     GoogleLoginRequest,
@@ -26,8 +28,10 @@ from app.interfaces.http.schemas.auth import (
     ChangePasswordRequest,
     LoginRequest,
     LoginCaptchaConfigResponse,
+    RegisterRequest,
     TokenResponse,
 )
+from app.interfaces.http.schemas.registries import IncidentEntryIn, IncidentEntryOut, RiskEntryIn, RiskEntryOut
 from app.interfaces.http.schemas.user import (
     UserProfileResponse,
     UserProfileUpdateRequest,
@@ -45,6 +49,7 @@ from app.infrastructure.security.password import hash_password, verify_password
 from app.infrastructure.security.recaptcha import RecaptchaRejected, RecaptchaUnavailable, is_recaptcha_configured, verify_recaptcha
 from app.infrastructure.security.token_provider import create_access_token, decode_token
 from app.infrastructure.security.account_locks import account_login_lock
+from app.infrastructure.logging_config import log_security_event
 
 logger = logging.getLogger(__name__)
 
@@ -73,18 +78,24 @@ security_router = APIRouter(prefix="/v1/security", tags=["security"])
 
 
 def _audit(action: str, *, actor_email: str = "", actor_id: str = "", result: str = "success", target_type: str = "", target_id: str = "", reason: str = "") -> None:
+    fields = {
+        "action": action,
+        "actor_email": actor_email,
+        "actor_id": actor_id,
+        "result": result,
+        "target_type": target_type,
+        "target_id": target_id,
+        "reason": reason,
+    }
+    log_security_event(action, fields)
     try:
-        user_repository.create_security_record("security_audit_event", {
-            "action": action,
-            "actor_email": actor_email,
-            "actor_id": actor_id,
-            "result": result,
-            "target_type": target_type,
-            "target_id": target_id,
-            "reason": reason,
-        })
+        user_repository.create_security_record("security_audit_event", fields)
     except Exception as exc:
         logger.warning("No se pudo registrar auditoria %s: %s", action, exc)
+
+
+def _actor_email(current_user: dict) -> str:
+    return str(current_user.get("email") or current_user.get("sub") or "")
 
 
 def _record_session(token: str) -> None:
@@ -354,6 +365,32 @@ def _ensure_profile_update_permissions(
     )
 
 
+@auth_router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
+def register(payload: RegisterRequest) -> TokenResponse:
+    if payload.password != payload.password_confirm:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="La confirmacion no coincide")
+    try:
+        email = register_account_use_case.execute(
+            first_name=payload.first_name,
+            last_name=payload.last_name,
+            email=payload.email,
+            password=payload.password,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        logger.warning("Registro no completado: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="No se pudo completar el registro. Intenta mas tarde.",
+        ) from exc
+
+    token = login_user_use_case.execute(email, payload.password)
+    _audit("auth.account.registered", actor_email=email, target_type="user")
+    _record_session(token)
+    return TokenResponse(access_token=token, expires_in=settings.token_expire_minutes * 60)
+
+
 @auth_router.post("/login", response_model=TokenResponse)
 def login(payload: LoginRequest) -> TokenResponse:
     try:
@@ -606,6 +643,93 @@ def list_access_reviews(options=Depends(_security_options), _: dict = Depends(_r
     return _security_page("access_review", options)
 
 
+ENTRY_ID = Path(pattern=r"^[A-Za-z0-9_-]{1,40}$")
+
+
+def _registry_failure(exc: Exception) -> HTTPException:
+    logger.warning("Registro de seguridad no disponible: %s", exc)
+    return HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail="No se pudo completar la operacion sobre el registro. Intenta mas tarde.",
+    )
+
+
+def _registry_list(collection: str, view) -> list[dict]:
+    try:
+        return [view(item) for item in user_repository.list_registry_records(collection)]
+    except (httpx.HTTPError, RuntimeError) as exc:
+        raise _registry_failure(exc) from exc
+
+
+def _registry_write(collection: str, view, event: str, data: dict, current_user: dict, entry_id: str | None = None) -> dict:
+    actor = _actor_email(current_user)
+    payload = {**data, "updated_by": actor}
+    if entry_id is None:
+        payload["created_by"] = actor
+    try:
+        record = user_repository.save_registry_record(collection, payload, entry_id)
+    except (httpx.HTTPError, RuntimeError) as exc:
+        raise _registry_failure(exc) from exc
+    if record is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Registro no encontrado")
+    _audit(f"{event}.{'created' if entry_id is None else 'updated'}", actor_email=actor,
+           actor_id=str(current_user.get("user_id") or ""), target_type=collection, target_id=str(record.get("id") or ""))
+    return view(record)
+
+
+def _registry_delete(collection: str, event: str, entry_id: str, current_user: dict) -> None:
+    try:
+        deleted = user_repository.delete_registry_record(collection, entry_id)
+    except (httpx.HTTPError, RuntimeError) as exc:
+        raise _registry_failure(exc) from exc
+    if not deleted:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Registro no encontrado")
+    _audit(f"{event}.deleted", actor_email=_actor_email(current_user),
+           actor_id=str(current_user.get("user_id") or ""), target_type=collection, target_id=entry_id)
+
+
+@security_router.get("/risk-matrix", response_model=list[RiskEntryOut])
+def list_risk_matrix(_: dict = Depends(_require_security_permission("consultar_matriz_riesgos"))):
+    return _registry_list(RISK_COLLECTION, risk_view)
+
+
+@security_router.post("/risk-matrix", response_model=RiskEntryOut, status_code=status.HTTP_201_CREATED)
+def create_risk_entry(body: RiskEntryIn, current_user: dict = Depends(_require_security_permission("gestionar_matriz_riesgos"))):
+    return _registry_write(RISK_COLLECTION, risk_view, "security.risk", body.model_dump(), current_user)
+
+
+@security_router.put("/risk-matrix/{entry_id}", response_model=RiskEntryOut)
+def update_risk_entry(body: RiskEntryIn, entry_id: str = ENTRY_ID,
+                      current_user: dict = Depends(_require_security_permission("gestionar_matriz_riesgos"))):
+    return _registry_write(RISK_COLLECTION, risk_view, "security.risk", body.model_dump(), current_user, entry_id)
+
+
+@security_router.delete("/risk-matrix/{entry_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_risk_entry(entry_id: str = ENTRY_ID, current_user: dict = Depends(_require_security_permission("gestionar_matriz_riesgos"))):
+    _registry_delete(RISK_COLLECTION, "security.risk", entry_id, current_user)
+
+
+@security_router.get("/incident-register", response_model=list[IncidentEntryOut])
+def list_incident_register(_: dict = Depends(_require_security_permission("consultar_incidentes_seguridad"))):
+    return _registry_list(INCIDENT_COLLECTION, incident_view)
+
+
+@security_router.post("/incident-register", response_model=IncidentEntryOut, status_code=status.HTTP_201_CREATED)
+def create_incident_entry(body: IncidentEntryIn, current_user: dict = Depends(_require_security_permission("registrar_incidentes_seguridad"))):
+    return _registry_write(INCIDENT_COLLECTION, incident_view, "security.incident", body.model_dump(), current_user)
+
+
+@security_router.put("/incident-register/{entry_id}", response_model=IncidentEntryOut)
+def update_incident_entry(body: IncidentEntryIn, entry_id: str = ENTRY_ID,
+                          current_user: dict = Depends(_require_security_permission("registrar_incidentes_seguridad"))):
+    return _registry_write(INCIDENT_COLLECTION, incident_view, "security.incident", body.model_dump(), current_user, entry_id)
+
+
+@security_router.delete("/incident-register/{entry_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_incident_entry(entry_id: str = ENTRY_ID, current_user: dict = Depends(_require_security_permission("registrar_incidentes_seguridad"))):
+    _registry_delete(INCIDENT_COLLECTION, "security.incident", entry_id, current_user)
+
+
 @security_router.get("/reports/export")
 def export_security_report(_: dict = Depends(_require_security_permission("exportar_reportes_seguridad"))) -> dict:
     return {
@@ -785,7 +909,7 @@ def reset_user_password(user_id: str, response: Response, current_user: dict = D
         _record_password(user, temporary_password, "administrative_reset")
         user_repository.revoke_security_sessions(user.id or "", "administrative_password_reset")
         session_cache.invalidate(user.username)
-        _audit("auth.password.reset", actor_email=current_user.get("username", ""), actor_id=current_user.get("user_id", ""), target_type="user", target_id=user.id or "")
+        _audit("auth.password.reset", actor_email=_actor_email(current_user), actor_id=current_user.get("user_id", ""), target_type="user", target_id=user.id or "")
         response.headers["Cache-Control"] = "no-store"
         return PasswordResetResponse(temporary_password=temporary_password)
 
@@ -800,7 +924,7 @@ def unlock_user(user_id: str, current_user: dict = Depends(_get_current_payload)
         user.locked_at = None
         saved = user_repository.save(user)
         session_cache.invalidate(user.username)
-        _audit("auth.account.unlocked", actor_email=current_user.get("username", ""), actor_id=current_user.get("user_id", ""), target_type="user", target_id=user.id or "")
+        _audit("auth.account.unlocked", actor_email=_actor_email(current_user), actor_id=current_user.get("user_id", ""), target_type="user", target_id=user.id or "")
         return _to_user_response(saved)
 
 
@@ -816,7 +940,7 @@ def deactivate_user(user_id: str, current_user: dict = Depends(_get_current_payl
         user_repository.save(user)
         user_repository.revoke_security_sessions(user.id or "", "account_deactivated")
         session_cache.invalidate(user.username)
-        _audit("user.deactivated", actor_email=current_user.get("username", ""), actor_id=current_user.get("user_id", ""), target_type="user", target_id=user.id or "")
+        _audit("user.deactivated", actor_email=_actor_email(current_user), actor_id=current_user.get("user_id", ""), target_type="user", target_id=user.id or "")
 
 
 router.include_router(auth_router)

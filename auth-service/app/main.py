@@ -5,8 +5,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, status
 
 from app.application.container import user_repository
+from app.infrastructure.logging_config import configure_logging
 from app.interfaces.http.router import router as auth_router
 
+configure_logging("auth-service")
 logger = logging.getLogger(__name__)
 
 

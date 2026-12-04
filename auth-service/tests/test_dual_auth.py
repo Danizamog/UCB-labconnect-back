@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pytest
 from fastapi.testclient import TestClient
 
+from app.domain.password_policy import PASSWORD_LIFETIME_DAYS
 from app.application.use_cases.login_user import LoginUser
 from app.application.use_cases.login_with_google import LoginWithGoogle
 from app.domain.account_security import AccountLockedError
@@ -103,7 +104,7 @@ def test_first_google_login_requires_password_and_both_methods_share_identity(du
     assert local.status_code == 200
     assert decode_token(local.json()["access_token"])["user_id"] == account["id"]
     saved = repo.get_by_id(account["id"])
-    assert datetime.fromisoformat(saved.password_expires_at) - datetime.fromisoformat(saved.password_changed_at) == timedelta(days=90)
+    assert datetime.fromisoformat(saved.password_expires_at) - datetime.fromisoformat(saved.password_changed_at) == timedelta(days=PASSWORD_LIFETIME_DAYS)
     original = (saved.hashed_password, saved.password_changed_at, saved.password_expires_at, saved.role, saved.user_code)
     again = google(client)
     assert decode_token(again)["must_change_password"] is False
@@ -165,7 +166,7 @@ def test_administrator_can_reset_google_or_hybrid_without_breaking_sso(dual):
     assert response.headers["cache-control"] == "no-store"
     reset_account = repo.get_by_id(account.id)
     assert reset_account.session_version == decode_token(old)["session_version"] + 1
-    assert datetime.fromisoformat(reset_account.password_expires_at) - datetime.fromisoformat(reset_account.password_changed_at) == timedelta(days=90)
+    assert datetime.fromisoformat(reset_account.password_expires_at) - datetime.fromisoformat(reset_account.password_changed_at) == timedelta(days=PASSWORD_LIFETIME_DAYS)
     temporary = response.json()["temporary_password"]
     local = password_login(client, temporary)
     assert local.status_code == 200
@@ -237,7 +238,7 @@ def test_manual_registration_is_removed_even_for_administrator(dual):
     client, repo, _ = dual
     manager = admin_token(repo)
     assert client.post("/v1/users/", headers=headers(manager), json={"username": "new@ucb.edu.bo", "name": "New"}).status_code == 405
-    assert client.post("/v1/auth/register", json={"username": "new@ucb.edu.bo", "password": PASSWORD}).status_code == 404
+    assert client.post("/v1/auth/register", json={"username": "new@ucb.edu.bo", "password": PASSWORD}).status_code == 422
     assert len(repo.list_all()) == 1
 
 

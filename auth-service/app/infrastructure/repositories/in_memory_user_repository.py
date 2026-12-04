@@ -2,6 +2,8 @@ import secrets
 from datetime import datetime, timezone
 
 from app.domain.entities.user import User
+from app.domain.password_policy import PASSWORD_HISTORY_SIZE
+from app.domain.security_registries import REGISTRY_COLLECTIONS
 from app.domain.security_query import utc_date
 from app.infrastructure.security.password import hash_password, verify_password
 
@@ -95,6 +97,36 @@ class InMemoryUserRepository:
             "created": payload.get("created") or datetime.now(timezone.utc).isoformat(),
         })
 
+    def _registry(self, collection: str) -> list[dict]:
+        if collection not in REGISTRY_COLLECTIONS:
+            raise ValueError("Coleccion de registro no permitida")
+        return self._security_data.setdefault(collection, [])
+
+    def list_registry_records(self, collection: str, limit: int = 500) -> list[dict]:
+        return [dict(item) for item in self._registry(collection)][:max(1, min(limit, 500))]
+
+    def get_registry_record(self, collection: str, record_id: str) -> dict | None:
+        return next((dict(item) for item in self._registry(collection) if item["id"] == record_id), None)
+
+    def save_registry_record(self, collection: str, payload: dict, record_id: str | None = None) -> dict | None:
+        records = self._registry(collection)
+        now = datetime.now(timezone.utc).isoformat()
+        if record_id:
+            for item in records:
+                if item["id"] == record_id:
+                    item.update(payload, updated=now)
+                    return dict(item)
+            return None
+        record = {**payload, "id": secrets.token_hex(8), "created": now, "updated": now}
+        records.append(record)
+        return dict(record)
+
+    def delete_registry_record(self, collection: str, record_id: str) -> bool:
+        records = self._registry(collection)
+        remaining = [item for item in records if item["id"] != record_id]
+        self._security_data[collection] = remaining
+        return len(remaining) != len(records)
+
     def page_security_records(self, collection, query):
         query.pocketbase_filter(collection)  # Misma validacion de estados que el adaptador persistente.
         records = [dict(item) for item in self._security_data.get(collection, []) if query.matches(item, collection)]
@@ -112,3 +144,7 @@ class InMemoryUserRepository:
 
     def record_password_hash(self, user_id: str, password_hash: str, reason: str) -> None:
         self.create_security_record("password_history", {"user_id": user_id, "password_hash": password_hash, "reason": reason})
+        history = self._security_data.get("password_history", [])
+        own = [item for item in history if item.get("user_id") == user_id]
+        discarded = {id(item) for item in own[PASSWORD_HISTORY_SIZE:]}
+        self._security_data["password_history"] = [item for item in history if id(item) not in discarded]
