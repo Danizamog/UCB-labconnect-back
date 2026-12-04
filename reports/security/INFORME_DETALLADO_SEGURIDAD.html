@@ -471,7 +471,7 @@ Alcance: puntos 12, 13 y 14 del trabajo de seguridad, matrices de riesgos e inci
 <p>Ruta: <strong>Seguridad → Matriz y registro</strong>.
 - <strong>Matriz de riesgos:</strong> formulario para agregar, editar y eliminar. Calcula el riesgo inherente y residual con P × I y muestra el nivel. Botón <strong>Exportar CSV</strong>.
 - <strong>Registro de incidentes:</strong> muestra la matriz de clasificación arriba. Calcula la criticidad con la tabla de la sección 4.2. Botón <strong>Exportar CSV</strong>.</p>
-<p><strong>Limitación:</strong> estos registros se guardan en el navegador de cada computadora (<code>localStorage</code>). No se ven desde otra computadora ni se pierden de forma controlada. Para compartirlos hay que crear colecciones en PocketBase, lo que requiere confirmación.</p>
+<p><strong>Persistencia:</strong> los registros se guardan en la base de datos (PocketBase, colecciones <code>risk_matrix_entry</code> e <code>incident_register_entry</code>) mediante los endpoints <code>/v1/security/risk-matrix</code> y <code>/v1/security/incident-register</code>. Se ven desde cualquier computadora. Consultar exige <code>consultar_matriz_riesgos</code> o <code>consultar_incidentes_seguridad</code>; crear, editar y eliminar exige <code>gestionar_matriz_riesgos</code> o <code>registrar_incidentes_seguridad</code>. Los niveles y la criticidad los calcula el servidor, y cada escritura queda en la auditoría de seguridad con el correo de quien la hizo.</p>
 </section>
 <section class="card"><h2>5. Punto 14 — Logs de aplicación y de seguridad</h2>
 <h3>5.1 Formato de cada línea de log</h3>
@@ -716,7 +716,6 @@ Alcance: puntos 12, 13 y 14 del trabajo de seguridad, matrices de riesgos e inci
 <li>Verificación de correo en el registro (hallazgo 6).</li>
 <li>Logs de aplicación en inventory-service, role-service y supply-reservation-service.</li>
 <li>Login OSI verificado en el navegador.</li>
-<li>Matriz y registro compartidos entre computadoras. Hoy se guardan en cada navegador.</li>
 <li>Acceso desde otra computadora: hay que cambiar las URLs del frontend, agregar el origen en CORS y registrar la IP en reCAPTCHA.</li>
 <li>Escaneo autenticado de ZAP y escaneo de los servicios internos.</li>
 <li>Las 18 pruebas de reservation-service que ya fallaban.</li>

@@ -150,7 +150,7 @@ Ruta: **Seguridad → Matriz y registro**.
 - **Matriz de riesgos:** formulario para agregar, editar y eliminar. Calcula el riesgo inherente y residual con P × I y muestra el nivel. Botón **Exportar CSV**.
 - **Registro de incidentes:** muestra la matriz de clasificación arriba. Calcula la criticidad con la tabla de la sección 4.2. Botón **Exportar CSV**.
 
-**Limitación:** estos registros se guardan en el navegador de cada computadora (`localStorage`). No se ven desde otra computadora ni se pierden de forma controlada. Para compartirlos hay que crear colecciones en PocketBase, lo que requiere confirmación.
+**Persistencia:** los registros se guardan en la base de datos (PocketBase, colecciones `risk_matrix_entry` e `incident_register_entry`) mediante los endpoints `/v1/security/risk-matrix` y `/v1/security/incident-register`. Se ven desde cualquier computadora. Consultar exige `consultar_matriz_riesgos` o `consultar_incidentes_seguridad`; crear, editar y eliminar exige `gestionar_matriz_riesgos` o `registrar_incidentes_seguridad`. Los niveles y la criticidad los calcula el servidor, y cada escritura queda en la auditoría de seguridad con el correo de quien la hizo.
 
 ---
 
@@ -295,7 +295,6 @@ La cuenta OSI se creó con el repositorio de la aplicación, con rol **OSI - Aud
 3. Verificación de correo en el registro (hallazgo 6).
 4. Logs de aplicación en inventory-service, role-service y supply-reservation-service.
 5. Login OSI verificado en el navegador.
-6. Matriz y registro compartidos entre computadoras. Hoy se guardan en cada navegador.
 7. Acceso desde otra computadora: hay que cambiar las URLs del frontend, agregar el origen en CORS y registrar la IP en reCAPTCHA.
 8. Escaneo autenticado de ZAP y escaneo de los servicios internos.
 9. Las 18 pruebas de reservation-service que ya fallaban.

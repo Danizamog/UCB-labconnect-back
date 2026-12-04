@@ -8,6 +8,7 @@ from jose import jwt as jose_jwt
 
 from app.domain.entities.user import User
 from app.domain.password_policy import PASSWORD_HISTORY_SIZE
+from app.domain.security_registries import REGISTRY_COLLECTIONS
 from app.infrastructure.cache import TTLCache
 
 logger = logging.getLogger(__name__)
@@ -632,6 +633,50 @@ class PocketBaseUserRepository:
         self._ensure_authenticated()
         endpoint = f"{self._base_url}/api/collections/{collection}/records"
         self._request("POST", endpoint, payload=payload)
+
+    def _registry_endpoint(self, collection: str) -> str:
+        if collection not in REGISTRY_COLLECTIONS:
+            raise ValueError("Coleccion de registro no permitida")
+        self._ensure_authenticated()
+        return f"{self._base_url}/api/collections/{collection}/records"
+
+    def list_registry_records(self, collection: str, limit: int = 500) -> list[dict]:
+        payload = self._request(
+            "GET", self._registry_endpoint(collection),
+            params={"page": 1, "perPage": max(1, min(limit, 500)), "sort": "created,id"},
+        )
+        return [dict(item) for item in payload.get("items", [])] if isinstance(payload, dict) else []
+
+    def get_registry_record(self, collection: str, record_id: str) -> dict | None:
+        try:
+            payload = self._request("GET", f"{self._registry_endpoint(collection)}/{record_id}")
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 404:
+                return None
+            raise
+        return dict(payload) if isinstance(payload, dict) else None
+
+    def save_registry_record(self, collection: str, payload: dict, record_id: str | None = None) -> dict | None:
+        endpoint = self._registry_endpoint(collection)
+        try:
+            if record_id:
+                data = self._request("PATCH", f"{endpoint}/{record_id}", payload=payload)
+            else:
+                data = self._request("POST", endpoint, payload=payload)
+        except httpx.HTTPStatusError as exc:
+            if record_id and exc.response.status_code == 404:
+                return None
+            raise
+        return dict(data) if isinstance(data, dict) else None
+
+    def delete_registry_record(self, collection: str, record_id: str) -> bool:
+        try:
+            self._request("DELETE", f"{self._registry_endpoint(collection)}/{record_id}")
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 404:
+                return False
+            raise
+        return True
 
     def page_security_records(self, collection, query):
         self._ensure_authenticated()

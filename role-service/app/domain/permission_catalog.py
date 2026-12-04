@@ -37,6 +37,9 @@ PERMISSIONS = {
     "consultar_incidentes_seguridad": ("Consultar incidentes", "Leer incidentes de seguridad."),
     "revisar_accesos_rbac": ("Revisar accesos RBAC", "Auditar roles y asignaciones."),
     "exportar_reportes_seguridad": ("Exportar seguridad", "Exportar evidencia sanitizada."),
+    "consultar_matriz_riesgos": ("Consultar matriz de riesgos", "Leer la matriz de analisis de riesgos."),
+    "gestionar_matriz_riesgos": ("Gestionar matriz de riesgos", "Registrar, editar y eliminar riesgos."),
+    "registrar_incidentes_seguridad": ("Registrar incidentes", "Registrar, editar y eliminar incidentes de seguridad."),
 }
 
 PERMISSION_ICONS = {
@@ -57,6 +60,7 @@ PERMISSION_ICONS = {
     "consultar_auditoria_seguridad": "🔎", "consultar_eventos_autenticacion": "🔓",
     "consultar_sesiones_usuarios": "💻", "consultar_incidentes_seguridad": "🚨",
     "revisar_accesos_rbac": "🧭", "exportar_reportes_seguridad": "📤",
+    "consultar_matriz_riesgos": "🗂️", "gestionar_matriz_riesgos": "🧮", "registrar_incidentes_seguridad": "📓",
 }
 
 PERMISSION_ICONS.update({"gestionar_clases_propias": "📚", "aprobar_clases": "✅"})
@@ -73,6 +77,7 @@ ADMIN_OPERATIONAL_PERMISSIONS = [value for value in PERMISSIONS if value not in 
     "iniciar_restablecimiento_credencial", "consultar_auditoria_seguridad",
     "consultar_eventos_autenticacion", "consultar_sesiones_usuarios",
     "consultar_incidentes_seguridad", "revisar_accesos_rbac", "exportar_reportes_seguridad",
+    "consultar_matriz_riesgos", "gestionar_matriz_riesgos", "registrar_incidentes_seguridad",
     "gestionar_clases_propias", "solicitar_recursos_clase", "gestionar_tutorias_propias",
     "gestionar_asistencia_tutorias", "gestionar_observaciones_tutorias",
 }]
@@ -100,6 +105,7 @@ DEFAULT_ROLE_TEMPLATES = [
         "consultar_usuarios", "consultar_directorio_operativo", "consultar_roles", "consultar_estadisticas",
         "consultar_auditoria_seguridad", "consultar_eventos_autenticacion", "consultar_sesiones_usuarios",
         "consultar_incidentes_seguridad", "revisar_accesos_rbac", "exportar_reportes_seguridad",
+        "consultar_matriz_riesgos", "gestionar_matriz_riesgos", "registrar_incidentes_seguridad",
     ]},
 ]
 
