@@ -1070,6 +1070,7 @@ async def create_reservation(body: LabReservationCreate, current_user: dict = De
         requested_by=created.requested_by,
         status=created.status,
     )
+    await lab_reservation_repo.record_application_event("reservation.created", created, current_user)
     await _broadcast_reservation_event("create", _serialize_reservation(created))
     return _serialize_reservation(created)
 
@@ -1462,15 +1463,6 @@ async def cancel_reservation(reservation_id: str, current_user: dict = Depends(g
     if cancelled is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Reserva no encontrada")
 
-    await asyncio.to_thread(
-        notification_store.delete_for_reservation,
-        reservation_id=reservation_id,
-        exclude_types=["reservation_cancelled_by_user"],
-    )
-
-    if reservation.status == "approved":
-        await _notify_operations_reservation_cancelled(cancelled, current_user)
-
     log_app_event(
         "reservation.cancelled",
         reservation_id=reservation_id,
@@ -1478,6 +1470,16 @@ async def cancel_reservation(reservation_id: str, current_user: dict = Depends(g
         cancelled_by=current_user.get("user_id") or "",
         requested_by=cancelled.requested_by,
     )
+    await lab_reservation_repo.record_application_event("reservation.cancelled", cancelled, current_user)
+
+    await asyncio.to_thread(
+        notification_store.delete_for_reservation,
+        reservation_id=reservation_id,
+        exclude_types=["reservation_cancelled_by_user"],
+    )
+    if reservation.status == "approved":
+        await _notify_operations_reservation_cancelled(cancelled, current_user)
+
     enriched = _serialize_reservation(cancelled)
     await _broadcast_reservation_event("update", enriched)
     return enriched

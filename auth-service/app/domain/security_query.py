@@ -16,7 +16,9 @@ ACTION_LABELS = {
     "auth.password.changed": "Contraseña actualizada", "auth.password.reset": "Contraseña reiniciada por un administrador",
     "auth.session.revoked": "Sesión cerrada", "user.deactivated": "Cuenta dada de baja",
     "auth.captcha.failed": "Verificación CAPTCHA rechazada", "auth.captcha.unavailable": "Verificación CAPTCHA no disponible",
+    "reservation.created": "Reserva de laboratorio creada", "reservation.cancelled": "Reserva de laboratorio cancelada",
 }
+APPLICATION_ACTIONS = {"reservation.created", "reservation.cancelled"}
 BLOCKED_ACTIONS = {"auth.account.locked", "auth.sso_login.blocked"}
 SUCCESS = {"success", "succeeded", "ok"}
 FAILED = {"failed", "failure", "error", "denied"}
@@ -50,6 +52,7 @@ class SecurityQuery:
     snapshot_at: datetime | None = None
     since: datetime | None = None
     auth_only: bool = False
+    application_only: bool = False
 
     def __post_init__(self):
         self.snapshot_at = utc_date(self.snapshot_at) or datetime.now(timezone.utc)
@@ -92,6 +95,8 @@ class SecurityQuery:
             return False
         if self.auth_only and not str(record.get("action") or "").startswith("auth."):
             return False
+        if self.application_only and record.get("action") not in APPLICATION_ACTIONS:
+            return False
         state = self.state(record, collection, self.snapshot_at)
         if self.status and not (self.status == "unsuccessful" and state in {"failed", "blocked"}) and not (self.status == "unresolved" and collection == "security_incident" and state != "closed") and state != self.status:
             return False
@@ -118,6 +123,8 @@ class SecurityQuery:
             filters.append(f'created<{quoted(stamp(end))}')
         if self.auth_only:
             filters.append('action~"auth.%"')
+        if self.application_only:
+            filters.append(any_of('action', APPLICATION_ACTIONS))
         if self.query.strip():
             search = [f'{field}~{quoted(self.query.strip())}' for field in fields]
             if collection == "security_audit_event":

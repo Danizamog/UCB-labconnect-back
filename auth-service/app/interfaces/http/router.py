@@ -584,9 +584,10 @@ def _security_options(page: int = Query(1, ge=1), per_page: int = Query(100, ge=
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-def _security_page(collection, options, *, auth_only=False):
+def _security_page(collection, options, *, auth_only=False, application_only=False):
     query, paginated = options
     query.auth_only = auth_only
+    query.application_only = application_only
     try:
         result = user_repository.page_security_records(collection, query)
     except ValueError as exc:
@@ -626,6 +627,11 @@ def list_audit_events(options=Depends(_security_options), _: dict = Depends(_req
 @security_router.get("/auth-events")
 def list_auth_events(options=Depends(_security_options), _: dict = Depends(_require_security_permission("consultar_eventos_autenticacion"))):
     return _security_page("security_audit_event", options, auth_only=True)
+
+
+@security_router.get("/application-events")
+def list_application_events(options=Depends(_security_options), _: dict = Depends(_require_security_permission("consultar_auditoria_seguridad"))):
+    return _security_page("security_audit_event", options, application_only=True)
 
 
 @security_router.get("/sessions")

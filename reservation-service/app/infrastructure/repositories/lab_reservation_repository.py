@@ -81,6 +81,21 @@ class LabReservationRepository:
         self._client = client
         self._base = f"/api/collections/{_COLLECTION}/records"
 
+    async def record_application_event(self, action: str, reservation: LabReservationResponse, actor: dict) -> None:
+        payload = {
+            "action": action,
+            "actor_id": str(actor.get("user_id") or ""),
+            "actor_email": str(actor.get("email") or ""),
+            "target_type": "laboratory_reservation",
+            "target_id": reservation.id,
+            "result": "success",
+            "metadata": {"laboratory_id": reservation.laboratory_id, "status": reservation.status},
+        }
+        try:
+            await self._client.arequest("POST", "/api/collections/security_audit_event/records", payload=payload)
+        except (httpx.HTTPError, ValueError, RuntimeError):
+            logger.warning("No se pudo guardar el evento %s para la reserva %s", action, reservation.id)
+
     def list_for_laboratory_day(self, laboratory_id: str, day: str, per_page: int = 200) -> list[LabReservationResponse]:
         normalized_laboratory_id = str(laboratory_id or "").strip()
         normalized_day = str(day or "").strip()

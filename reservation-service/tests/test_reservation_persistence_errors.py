@@ -75,3 +75,22 @@ def test_pocketbase_error_is_converted_to_safe_infrastructure_error() -> None:
     assert internal_message not in str(exc.value)
     assert "internal" not in str(exc.value)
     assert "super-secret" not in str(exc.value)
+
+
+def test_application_event_uses_the_authenticated_actor_and_minimal_fields() -> None:
+    client = SimpleNamespace(arequest=AsyncMock())
+    repository = LabReservationRepository(client)
+    reservation = SimpleNamespace(id="res-1", laboratory_id="lab-1", status="cancelled", requested_by="owner-1")
+    actor = {"user_id": "operator-1", "email": "operator@example.test", "token": "never-store-this"}
+
+    asyncio.run(repository.record_application_event("reservation.cancelled", reservation, actor))
+
+    client.arequest.assert_awaited_once_with("POST", "/api/collections/security_audit_event/records", payload={
+        "action": "reservation.cancelled",
+        "actor_id": "operator-1",
+        "actor_email": "operator@example.test",
+        "target_type": "laboratory_reservation",
+        "target_id": "res-1",
+        "result": "success",
+        "metadata": {"laboratory_id": "lab-1", "status": "cancelled"},
+    })

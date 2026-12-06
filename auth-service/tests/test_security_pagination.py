@@ -50,6 +50,31 @@ def test_authentication_filter_runs_before_pagination(evidence):
     assert all(row['action'].startswith('auth.') for row in page['items'])
 
 
+def test_application_events_only_return_operational_records_before_pagination(evidence):
+    client, repo = evidence
+    add(repo, 'security_audit_event', 4, action='auth.login.succeeded', result='success')
+    add(repo, 'security_audit_event', 3, action='reservation.created', result='success', target_id='booking-1')
+    add(repo, 'security_audit_event', 2, action='reservation.cancelled', result='success', target_id='booking-1')
+    response = client.get('/v1/security/application-events', params={'paginated': True, 'per_page': 1, 'page': 2})
+    assert response.status_code == 200
+    assert response.json()['totalItems'] == 2
+    assert response.json()['items'][0]['action'] == 'reservation.cancelled'
+    filtered = client.get('/v1/security/application-events', params={'paginated': True, 'query': 'creada'})
+    assert filtered.json()['totalItems'] == 1
+    filter_expression = SecurityQuery(application_only=True).pocketbase_filter('security_audit_event')
+    assert '(action="reservation.cancelled" || action="reservation.created")' in filter_expression
+
+
+def test_incident_open_review_closed_filters(evidence):
+    client, repo = evidence
+    for i, state in enumerate(['abierto', 'en_progreso', 'resuelto']):
+        add(repo, 'security_incident', i, status=state)
+    for status, stored_status in [('open', 'abierto'), ('review', 'en_progreso'), ('closed', 'resuelto')]:
+        response = client.get('/v1/security/incidents', params={'paginated': True, 'status': status})
+        assert response.status_code == 200
+        assert [row['status'] for row in response.json()['items']] == [stored_status]
+
+
 def test_snapshot_keeps_pages_stable_when_new_events_arrive(evidence):
     client, repo = evidence
     for i in range(45):
@@ -107,6 +132,7 @@ def test_permission_is_required_for_each_source_and_summary(evidence):
     app.dependency_overrides[router._get_current_payload]=lambda:{'user_id':'reader','permissions':['revisar_accesos_rbac']}
     assert client.get('/v1/security/access-reviews?paginated=true').status_code == 200
     assert client.get('/v1/security/auth-events?paginated=true').status_code == 403
+    assert client.get('/v1/security/application-events?paginated=true').status_code == 403
     assert client.get('/v1/security/summary').status_code == 403
 
 
