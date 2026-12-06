@@ -47,7 +47,7 @@ from app.domain.password_policy import (
 )
 from app.infrastructure.security.password import hash_password, verify_password
 from app.infrastructure.security.recaptcha import RecaptchaRejected, RecaptchaUnavailable, is_recaptcha_configured, verify_recaptcha
-from app.infrastructure.security.token_provider import create_access_token, decode_token
+from app.infrastructure.security.token_provider import decode_token
 from app.infrastructure.security.account_locks import account_login_lock
 from app.infrastructure.logging_config import log_security_event
 
@@ -245,7 +245,7 @@ def _build_live_session_payload(payload: dict) -> dict:
         "permissions": permissions,
         "auth_provider": user.auth_provider,
         "session_version": user.session_version,
-        "must_change_password": password_change_required(user),
+        "must_change_password": password_change_required(user) or payload.get("auth_method") == "google",
         "password_expires_at": user.password_expires_at,
         "valid": True,
         "local_password_enabled": user.auth_provider in LOCAL_PASSWORD_PROVIDERS,
@@ -511,7 +511,6 @@ def change_own_password(
         if user.security_locked or not user.is_active or user.session_version != current_user.get("session_version"):
             raise HTTPException(status_code=401, detail="La sesion ya no esta disponible. Inicia sesion nuevamente.")
         google_verified = _can_reset_with_google(user, current_user)
-        initial_google_setup = google_verified and user.auth_provider == "google"
         if not google_verified:
             if user.auth_provider not in LOCAL_PASSWORD_PROVIDERS or not body.current_password:
                 raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Verifica nuevamente tu identidad con Google o introduce tu contrasena actual.")
@@ -537,19 +536,7 @@ def change_own_password(
         user_repository.revoke_security_sessions(user.id or "", "password_changed")
         session_cache.invalidate(user.username)
         _audit("auth.password.changed", actor_email=user.username, actor_id=user.id or "", target_type="user", target_id=user.id or "")
-        if initial_google_setup:
-            # Revocar el token restringido y emitir una sesion nueva tras el alta de clave.
-            token = create_access_token(subject=user.username, extra_claims={
-                "user_id": user.id, "role": user.role or "user", "name": user.name,
-                "email": user.username, "permissions": sorted(set(user.permissions)),
-                "auth_provider": user.auth_provider, "auth_method": "google",
-                "auth_time": current_user.get("auth_time"), "google_sub": user.google_sub,
-                "google_linked": True, "local_password_enabled": True,
-                "session_version": user.session_version, "must_change_password": False,
-                "password_expires_at": user.password_expires_at,
-            })
-            _record_session(token)
-            return TokenResponse(access_token=token, expires_in=settings.token_expire_minutes * 60)
+        # La sesion de Google queda revocada (session_version): hay que ingresar con credenciales.
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 

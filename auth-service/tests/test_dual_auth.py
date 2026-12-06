@@ -53,7 +53,7 @@ def password_login(client, password=PASSWORD):
 
 def ready_account(client):
     token = google(client)
-    assert change(client, token).status_code == 200
+    assert change(client, token).status_code == 204
     return google(client)
 
 
@@ -90,24 +90,17 @@ def test_first_google_login_requires_password_and_both_methods_share_identity(du
     assert client.get("/v1/users/", headers=headers(token)).status_code == 403
     assert password_login(client).status_code == 401
     established = change(client, token)
-    assert established.status_code == 200
-    renewed_token = established.json()["access_token"]
-    renewed = decode_token(renewed_token)
-    assert renewed["must_change_password"] is False
-    assert renewed["session_version"] == claims["session_version"] + 1
-    assert renewed["user_id"] == account["id"]
-    assert renewed["jti"] != claims["jti"]
-    assert client.get("/v1/users/me", headers=headers(renewed_token)).status_code == 200
-    assert client.get("/v1/auth/validate", headers=headers(renewed_token)).json()["must_change_password"] is False
+    assert established.status_code == 204
     assert client.get("/v1/users/me", headers=headers(token)).status_code == 401
     local = password_login(client)
     assert local.status_code == 200
     assert decode_token(local.json()["access_token"])["user_id"] == account["id"]
+    assert decode_token(local.json()["access_token"])["must_change_password"] is False
     saved = repo.get_by_id(account["id"])
     assert datetime.fromisoformat(saved.password_expires_at) - datetime.fromisoformat(saved.password_changed_at) == timedelta(days=PASSWORD_LIFETIME_DAYS)
     original = (saved.hashed_password, saved.password_changed_at, saved.password_expires_at, saved.role, saved.user_code)
     again = google(client)
-    assert decode_token(again)["must_change_password"] is False
+    assert decode_token(again)["must_change_password"] is True
     saved = repo.get_by_id(account["id"])
     assert original == (saved.hashed_password, saved.password_changed_at, saved.password_expires_at, saved.role, saved.user_code)
     assert saved.auth_provider == "hybrid"
@@ -209,6 +202,23 @@ def test_first_link_of_legacy_local_account_preserves_role_and_password(dual):
     assert change(client, token, PASSWORD).status_code == 409
     assert change(client, token, NEXT_PASSWORD).status_code == 204
     assert password_login(client, NEXT_PASSWORD).status_code == 200
+
+
+def test_google_session_never_grants_access_to_the_system(dual):
+    client, repo, _ = dual
+    ready_account(client)
+    token = google(client)
+    session = client.get("/v1/auth/validate", headers=headers(token)).json()
+    assert session["must_change_password"] is True
+    manager_token = admin_token(repo)
+    manager = repo.get_by_username("access@ucb.edu.bo")
+    restricted = create_access_token(subject=manager.username, extra_claims={
+        "session_version": manager.session_version, "auth_method": "google", "auth_time": int(datetime.now(timezone.utc).timestamp()),
+        "permissions": ["consultar_usuarios"], "must_change_password": True,
+    })
+    assert client.get("/v1/auth/validate", headers=headers(restricted)).json()["must_change_password"] is True
+    assert client.get("/v1/users/", headers=headers(restricted)).status_code == 403
+    assert client.get("/v1/users/", headers=headers(manager_token)).status_code == 200
 
 
 def test_expired_password_forces_change_even_after_google_login(dual):

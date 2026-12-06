@@ -3,7 +3,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 
 from app.core.config import settings
-from app.domain.account_security import AccountLockedError, password_change_required
+from app.domain.account_security import AccountLockedError
 from app.domain.entities.user import User
 from app.domain.repositories.user_repository import UserRepository
 from app.infrastructure.google.google_identity import GoogleIdentityTokenVerifier
@@ -74,7 +74,9 @@ class LoginWithGoogle:
                 "auth_time": int(datetime.now(timezone.utc).timestamp()),
                 "google_sub": google_sub, "permissions": sorted(set(user.permissions)),
                 "session_version": user.session_version,
-                "must_change_password": password_change_required(user),
+                # Google solo sirve para crear la cuenta y recuperar la contrasena: la sesion queda
+                # restringida a ese paso y no da acceso al sistema.
+                "must_change_password": True,
                 "google_linked": True, "local_password_enabled": user.auth_provider == "hybrid",
                 "password_expires_at": user.password_expires_at,
             },
